@@ -13,12 +13,12 @@ let ROLE_COUNT = 5
 // Indexed by role id. Index 0 is unused padding -- CARD_NONE and any
 // out-of-range id are rejected by the guard below before the array read, so
 // cardName/cardIcon return the same "?" / "" default the old if-chain did.
-array CARD_NAMES: string[] = ["?", "Duke", "Assassin", "Ambassador", "Captain", "Contessa"]
-array CARD_ICONS: string[] = ["", '<color="8800AA"><b><icon>star</></></>', '<color="222222"><b><icon>skull</></></>', '<color="DDDD00"><b><icon>arrows-to-dot</></></>', '<color="8888FF"><b><icon>anchor</></></>', '<color="FF0011"><b><icon>gem</></></>']
+var CARD_NAMES: string[] = ["?", "Duke", "Assassin", "Ambassador", "Captain", "Contessa"]
+var CARD_ICONS: string[] = ["", '<color="8800AA"><b><icon>star</></></>', '<color="222222"><b><icon>skull</></></>', '<color="DDDD00"><b><icon>arrows-to-dot</></></>', '<color="8888FF"><b><icon>anchor</></></>', '<color="FF0011"><b><icon>gem</></></>']
 // Bare icon glyph names, indexed the same as CARD_ICONS but without any
 // markup -- cardTextColored below needs the glyph on its own so it can wrap
 // it in a caller-supplied colour instead of each role's fixed one.
-array CARD_ICON_GLYPHS: string[] = ["", "star", "skull", "arrows-to-dot", "anchor", "gem"]
+var CARD_ICON_GLYPHS: string[] = ["", "star", "skull", "arrows-to-dot", "anchor", "gem"]
 
 mod cardName(c: int) -> string {
   let v = CARD_NAMES[c]

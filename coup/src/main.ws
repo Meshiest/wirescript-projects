@@ -55,9 +55,9 @@ var phase: int = 0
 // ---- Per-seat state ----
 // Literal-initialised to ten slots so every read is in bounds from the first
 // tick, before anything resets.
-array handA: int[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-array handB: int[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-array coins: int[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+var handA: int[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+var handB: int[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+var coins: int[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 var lostAMask: int = 0
 var lostBMask: int = 0
 var playingMask: int = 0
@@ -72,7 +72,7 @@ var pendCoins: int = 0
 var blockSeat: int = -1
 
 // ---- Deck ----
-array deck: int[]
+var deck: int[]
 var nDuke: int = 0
 var nAssassin: int = 0
 var nAmbassador: int = 0
@@ -86,7 +86,7 @@ var resetPending: bool = false
 
 // ---- Activity log: always exactly LOG_LINES slots so the fixed-index render
 // never reads out of bounds. Reset with fill(""), never clear(). ----
-array activityLog: string[] = ["", "", "", "", "", "", "", ""]
+var activityLog: string[] = ["", "", "", "", "", "", "", ""]
 
 // ---- Published board state ----
 var vP0: int = 255
@@ -203,7 +203,7 @@ let KEY_SPACE = 4
 
 // Pending taps as (phase*128 + seat*8 + key); ONE is dequeued per tick through
 // a single dispatch site so the phase machine inlines once.
-array inputQueue: int[]
+var inputQueue: int[]
 
 // Three independent double-press latches so confirm, challenge and block
 // cannot disarm each other. Each is a per-seat bitmask (bit i = seat i is
@@ -787,7 +787,7 @@ let EXCHANGE_TICKS = 600 // 10 seconds at 60 Hz
 var exchangeLeft: int = 0
 var exchangeSeat: int = -1
 var exHi: int = 0
-array exCards: int[] = [0, 0, 0, 0]
+var exCards: int[] = [0, 0, 0, 0]
 var exCount: int = 0
 // Bit n = index n of exCards is kept in hand; the rest go back to the deck.
 var exKeptMask: int = 0
@@ -1795,44 +1795,44 @@ chip {
   let inp9 = InputReader(player9)
   buffer f0p: float = inp0.Forward
   buffer r0p: float = inp0.Right
-  buffer j0p: bool = inp0.Jump
+  buffer j0p: bool = inp0.Up > 0
   buffer f1p: float = inp1.Forward
   buffer r1p: float = inp1.Right
-  buffer j1p: bool = inp1.Jump
+  buffer j1p: bool = inp1.Up > 0
   buffer f2p: float = inp2.Forward
   buffer r2p: float = inp2.Right
-  buffer j2p: bool = inp2.Jump
+  buffer j2p: bool = inp2.Up > 0
   buffer f3p: float = inp3.Forward
   buffer r3p: float = inp3.Right
-  buffer j3p: bool = inp3.Jump
+  buffer j3p: bool = inp3.Up > 0
   buffer f4p: float = inp4.Forward
   buffer r4p: float = inp4.Right
-  buffer j4p: bool = inp4.Jump
+  buffer j4p: bool = inp4.Up > 0
   buffer f5p: float = inp5.Forward
   buffer r5p: float = inp5.Right
-  buffer j5p: bool = inp5.Jump
+  buffer j5p: bool = inp5.Up > 0
   buffer f6p: float = inp6.Forward
   buffer r6p: float = inp6.Right
-  buffer j6p: bool = inp6.Jump
+  buffer j6p: bool = inp6.Up > 0
   buffer f7p: float = inp7.Forward
   buffer r7p: float = inp7.Right
-  buffer j7p: bool = inp7.Jump
+  buffer j7p: bool = inp7.Up > 0
   buffer f8p: float = inp8.Forward
   buffer r8p: float = inp8.Right
-  buffer j8p: bool = inp8.Jump
+  buffer j8p: bool = inp8.Up > 0
   buffer f9p: float = inp9.Forward
   buffer r9p: float = inp9.Right
-  buffer j9p: bool = inp9.Jump
+  buffer j9p: bool = inp9.Up > 0
 }
 
 buffer tick: int = tick + (seatedNow > 0)
 
-array names: string[] = ["", "", "", "", "", "", "", "", "", ""]
-array ids: string[] = ["", "", "", "", "", "", "", "", "", ""]
+var names: string[] = ["", "", "", "", "", "", "", "", "", ""]
+var ids: string[] = ["", "", "", "", "", "", "", "", "", ""]
 // Live seat occupants, one array write per port every tick (see serviceSeat).
 // No character literal exists to pre-fill this at declaration, so it starts
 // empty and is resized to 10 on first use.
-array players: character[]
+var players: character[]
 var logText: string = ""
 
 mod cacheSeat(i: int, ch: character) {

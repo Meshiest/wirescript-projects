@@ -4,8 +4,8 @@
 import { CARD_DUKE, CARD_ASSASSIN, CARD_AMBASSADOR, CARD_CAPTAIN, CARD_CONTESSA } from "cards"
 import { deckCopies, deckBuild, deckDraw, deckReturn } from "deck"
 
-array d: int[]
-array e: int[]
+var d: int[]
+var e: int[]
 
 in start: exec
 

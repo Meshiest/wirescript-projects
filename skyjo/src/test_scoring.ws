@@ -1,8 +1,8 @@
 // Test: ender doubling + game-end helpers. Pulse `start`; result to chat.
 import { enderScore, maxTotal, lowestSeat } from "scoring"
 
-array rs: int[]
-array tot: int[]
+var rs: int[]
+var tot: int[]
 
 let start = ReadBrickGrid()
 

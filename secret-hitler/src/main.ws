@@ -59,16 +59,16 @@ let PH_GAMEOVER = 8
 // ---- Game state (seat-indexed, 10 slots, literal-initialized so every read
 // is in-bounds from the first tick, before any reset/start) ----
 // Per-seat occupant identity, updated by the `on playerN` handlers on enter/leave.
-array ids: string[] = ["", "", "", "", "", "", "", "", "", ""] // occupant userId ("" = empty seat)
-array names: string[] = ["", "", "", "", "", "", "", "", "", ""] // sanitized display name
-array players: character[] // occupant character (null-filled to 10 on first cacheSeat)
-array seatRole: int[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] // R_LIB / R_FASC / R_HITLER
-array drawPile: int[]
-array discardPile: int[]
-array hand: int[] // legislative hand (3 then 2 cards)
-array dealt: int[] // role deal scratch
-array scratchSeats: int[] // playing-seat list scratch (first-president draw)
-array inputQueue: int[] // pending (seat*4+key) tap events; ONE dequeued per tick
+var ids: string[] = ["", "", "", "", "", "", "", "", "", ""] // occupant userId ("" = empty seat)
+var names: string[] = ["", "", "", "", "", "", "", "", "", ""] // sanitized display name
+var players: character[] // occupant character (null-filled to 10 on first cacheSeat)
+var seatRole: int[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] // R_LIB / R_FASC / R_HITLER
+var drawPile: int[]
+var discardPile: int[]
+var hand: int[] // legislative hand (3 then 2 cards)
+var dealt: int[] // role deal scratch
+var scratchSeats: int[] // playing-seat list scratch (first-president draw)
+var inputQueue: int[] // pending (seat*4+key) tap events; ONE dequeued per tick
 // through a single dispatch site - the 30 edge checks
 // only push ints, so the phase machine inlines ONCE
 // instead of once per edge (this was the 300k-gate bug)
@@ -223,7 +223,7 @@ let LOG_LINES = 8
 // Always exactly LOG_LINES slots so serviceSeat's fixed 8-slot render never
 // reads an out-of-bounds index (a cleared array keeps stale backing strings,
 // which showed the previous game's log). logLine keeps the length pinned.
-array activityLog: string[] = ["", "", "", "", "", "", "", ""]
+var activityLog: string[] = ["", "", "", "", "", "", "", ""]
 
 mod logLine(s: string) {
   activityLog.push(s)
@@ -372,11 +372,11 @@ mod assignRoleAt(i: int, k: *int) {
 chip dealRoles() {
   dealt.clear()
   dealt.push(R_HITLER)
-  array fs: int[]
+  var fs: int[]
   fs.clear()
   fs.resize(fascistCount(vPlayerCount), R_FASC)
   dealt.append(fs)
-  array ls: int[]
+  var ls: int[]
   ls.clear()
   ls.resize(liberalCount(vPlayerCount), R_LIB)
   dealt.append(ls)
@@ -495,7 +495,7 @@ mod lobbyPrompt(i: int) -> string {
 }
 
 // ---- Service loop: one seat per tick (occupancy watch + HUD re-emit) ----
-array roleIntel: string[] = ["", "", "", "", "", "", "", "", "", ""] // per-seat private intel, built at deal time
+var roleIntel: string[] = ["", "", "", "", "", "", "", "", "", ""] // per-seat private intel, built at deal time
 
 buffer tick: int = tick + (seatedNow > 0)
 // Public phase banner (same text for everyone; private bits go via promptFor).

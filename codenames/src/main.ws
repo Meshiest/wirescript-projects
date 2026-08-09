@@ -50,8 +50,8 @@ import {
 var coveredMask: int = 0 // bit i = cell i's cover is shown
 var coversVisible: bool = true // global cover-visibility toggle
 var boardStamp: int = 1 // ++ on every board reset; re-fires the LUT-get outputs
-array chosen: string[] = [] // the 25 chosen words (filled at game start, later task)
-array cellColorArr: color[] = []// each cell's cover color (filled later task)
+var chosen: string[] = [] // the 25 chosen words (filled at game start, later task)
+var cellColorArr: color[] = []// each cell's cover color (filled later task)
 
 // --- Declarative board outputs: text (LUT read from `chosen`) ---
 @right out text0: string = chosen.get(0, exec = boardStamp).Value
@@ -148,7 +148,7 @@ let startable = (redSpyHere != 0 || blueSpyHere != 0) && (redOps + blueOps) >= 1
 // --- Phase + input-queue state ---
 var phase: int = 0 // PH_LOBBY; real PH_* constants arrive in later tasks
 var boardDirty: bool = false
-array inputQueue: int[] = []
+var inputQueue: int[] = []
 let KEY_W = 0
 let KEY_A = 1
 let KEY_D = 2
@@ -162,7 +162,7 @@ let PH_OVER = 3
 let INF = 999
 
 var botTimer: int = 0
-array hidden: int[] = []
+var hidden: int[] = []
 
 mod spySeatOf(team: int) -> int {
   return if team == ROLE_RED then 0 else 4
@@ -191,10 +191,10 @@ var assassinBit: int = 0
 var readyMask: int = 0
 var wordsReady: bool = false
 var wArm: bool = false // double-W arm: first W arms, second confirms (clue confirm / pass)
-array roles: int[] = []
-array words: string[] = []
-array teamScratch: int[] = []
-array readyCell: int[] = [23, 4, 14, 24, 21, 0, 10, 20] // seat-indexed: 0 redSpy..7 blue2
+var roles: int[] = []
+var words: string[] = []
+var teamScratch: int[] = []
+var readyCell: int[] = [23, 4, 14, 24, 21, 0, 10, 20] // seat-indexed: 0 redSpy..7 blue2
 
 // --- Player input readers + previous-axis buffers (one per seat) ---
 @label("Player Input") chip {

@@ -8,11 +8,11 @@ import { POL_FASC, POL_LIB } from "powers"
 mod deckInit(draw: int[], discard: int[]) {
   draw.clear()
   discard.clear()
-  array libs: int[]
+  var libs: int[]
   libs.clear()
   libs.resize(6, POL_LIB)
   draw.append(libs)
-  array fascs: int[]
+  var fascs: int[]
   fascs.clear()
   fascs.resize(11, POL_FASC)
   draw.append(fascs)

@@ -47,15 +47,15 @@ let NO_CARD = -99
 @top in discardBtn: character
 
 // --- Core state ---
-array grid: int[] // 8*12 packed cells; sized to 96 on first tick
-array cellVal: int[] // value mirror of grid: each cell's face-up score (0 for
+var grid: int[] // 8*12 packed cells; sized to 96 on first tick
+var cellVal: int[] // value mirror of grid: each cell's face-up score (0 for
                      // down/empty/cleared). Lets handSum be a slice+sum (2 gates)
                      // instead of decoding+adding 12 packed cells (~80 gates).
-array sumTmp: int[]  // caller-owned scratch for handSum's slice+sum
-array deck: int[]
-array discard: int[]
-array scoreTotal: int[] = [0, 0, 0, 0, 0, 0, 0, 0]
-array roundScore: int[] = [0, 0, 0, 0, 0, 0, 0, 0]
+var sumTmp: int[]  // caller-owned scratch for handSum's slice+sum
+var deck: int[]
+var discard: int[]
+var scoreTotal: int[] = [0, 0, 0, 0, 0, 0, 0, 0]
+var roundScore: int[] = [0, 0, 0, 0, 0, 0, 0, 0]
 var phase: int = 0
 var turnSeat: int = 0
 var heldCard: int = -99
@@ -65,10 +65,10 @@ var readyMask: int = 0
 var enderSeat: int = -1
 var finalMask: int = 0
 var playingMask: int = 0
-array setupFlips: int[] = [0, 0, 0, 0, 0, 0, 0, 0] // per-seat setup flip count
+var setupFlips: int[] = [0, 0, 0, 0, 0, 0, 0, 0] // per-seat setup flip count
 
-array dirtyQ: int[]                              // seat slots pending a board push
-array allSeats: int[] = [0, 1, 2, 3, 4, 5, 6, 7] // markAll appends this in one op
+var dirtyQ: int[]                              // seat slots pending a board push
+var allSeats: int[] = [0, 1, 2, 3, 4, 5, 6, 7] // markAll appends this in one op
 var turnPending: bool = false
 var resetPending: bool = false
 var gridReady: bool = false
@@ -91,15 +91,15 @@ var vDeckCount: int = 0
 // One shared scratch that pushSeat fills for whichever seat is being serviced;
 // serviceBoardSeat then copies it into that seat's real buffer. This keeps the
 // (expensive) 13-cell fill inlined ONCE instead of once per seat.
-array boardScratch: int[]
-array cardsBuf0: int[]
-array cardsBuf1: int[]
-array cardsBuf2: int[]
-array cardsBuf3: int[]
-array cardsBuf4: int[]
-array cardsBuf5: int[]
-array cardsBuf6: int[]
-array cardsBuf7: int[]
+var boardScratch: int[]
+var cardsBuf0: int[]
+var cardsBuf1: int[]
+var cardsBuf2: int[]
+var cardsBuf3: int[]
+var cardsBuf4: int[]
+var cardsBuf5: int[]
+var cardsBuf6: int[]
+var cardsBuf7: int[]
 @left out cards0: int[] = cardsBuf0
 @left out cards1: int[] = cardsBuf1
 @left out cards2: int[] = cardsBuf2
@@ -124,7 +124,7 @@ let hereMask = seat0 + seat1 * 2 + seat2 * 4 + seat3 * 8
   + seat4 * 16 + seat5 * 32 + seat6 * 64 + seat7 * 128
 
 // --- Central input append-queue (spec §2) ---
-array inputQueue: int[]
+var inputQueue: int[]
 mod enqueue(seat: int, slot: int) {
   if ((hereMask >> seat) & 1) == 0 { return }
   if inputQueue.length() < 32 {

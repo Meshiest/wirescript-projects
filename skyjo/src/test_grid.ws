@@ -2,10 +2,10 @@
 import { ST_EMPTY, ST_DOWN, ST_UP, packCell, cellState } from "cards"
 import { columnClear, handAllUp, handSum } from "grid"
 
-array g: int[]
-array gv: int[]   // value mirror, exactly as main maintains cellVal
-array scr: int[]  // handSum scratch (slice target)
-array disc: int[]
+var g: int[]
+var gv: int[]   // value mirror, exactly as main maintains cellVal
+var scr: int[]  // handSum scratch (slice target)
+var disc: int[]
 
 let start = ReadBrickGrid()
 

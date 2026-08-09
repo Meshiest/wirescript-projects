@@ -34,8 +34,8 @@ import { COL_OFF, COL_BACK, COL_BLUE, COL_CYAN, COL_GREEN, COL_YELLOW, COL_RED }
 // {2 empty, 18 down, 32..46 up}. Built once (on the first `update`, before the
 // cells are decoded) with fill-runs; the `update` handler then reads them -- one
 // ArrayVar_Get per cell, replacing the cellColor/cellText band chains.
-array colorLUT: color[]
-array textLUT: string[]
+var colorLUT: color[]
+var textLUT: string[]
 var lutReady: bool = false
 mod buildLUTs() {
   colorLUT.resize(16, COL_OFF)     // p 0..15  EMPTY

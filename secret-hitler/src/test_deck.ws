@@ -5,9 +5,9 @@ import { deckDraw3, deckInit, deckReshuffleIfLow, deckTopCard } from "deck"
 
 in start: exec
 
-array draw: int[]
-array discard: int[]
-array hand: int[]
+var draw: int[]
+var discard: int[]
+var hand: int[]
 
 on start {
   // -- Composition: 17 cards, 11 fascist --

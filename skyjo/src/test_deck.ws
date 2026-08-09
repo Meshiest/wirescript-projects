@@ -1,8 +1,8 @@
 // Test: deck distribution + draw/reshuffle. Pulse `start`; result to chat.
 import { deckBuild, deckDraw, discardPush, discardTop } from "deck"
 
-array d: int[]
-array disc: int[]
+var d: int[]
+var disc: int[]
 
 let start = ReadBrickGrid()
 

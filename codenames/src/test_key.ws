@@ -7,7 +7,7 @@ import {
 } from "key"
 
 let start = ReadBrickGrid()
-array roles: int[] = []
+var roles: int[] = []
 
 on start {
   buildRoles(roles, ROLE_RED)
