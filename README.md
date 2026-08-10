@@ -18,6 +18,12 @@ with the Wirescript compiler.
 - **[Codenames](codenames/)**: a complete implementation of the word game, driving a
   physical 5x5 board for 2–8 players.
 
+## Gamemodes
+
+- **[Capture Point](gamemodes/capture-point/)**: a control-point / King-of-the-Hill
+  objective — one microchip captures a zone for the majority team and drives live status
+  text plus wireable outputs. Share code `805-c65-b5f`.
+
 ## Wirescript
 
 - **Sandbox / SDK** - https://wirescript.brickadia.dev/

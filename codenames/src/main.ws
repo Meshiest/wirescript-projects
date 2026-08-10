@@ -208,28 +208,28 @@ var readyCell: int[] = [23, 4, 14, 24, 21, 0, 10, 20] // seat-indexed: 0 redSpy.
   let inp7 = InputReader(blue2)
   buffer f0p: float = inp0.Forward
   buffer r0p: float = inp0.Right
-  buffer j0p: bool = inp0.Jump
+  buffer j0p: bool = inp0.Up > 0.0
   buffer f1p: float = inp1.Forward
   buffer r1p: float = inp1.Right
-  buffer j1p: bool = inp1.Jump
+  buffer j1p: bool = inp1.Up > 0.0
   buffer f2p: float = inp2.Forward
   buffer r2p: float = inp2.Right
-  buffer j2p: bool = inp2.Jump
+  buffer j2p: bool = inp2.Up > 0.0
   buffer f3p: float = inp3.Forward
   buffer r3p: float = inp3.Right
-  buffer j3p: bool = inp3.Jump
+  buffer j3p: bool = inp3.Up > 0.0
   buffer f4p: float = inp4.Forward
   buffer r4p: float = inp4.Right
-  buffer j4p: bool = inp4.Jump
+  buffer j4p: bool = inp4.Up > 0.0
   buffer f5p: float = inp5.Forward
   buffer r5p: float = inp5.Right
-  buffer j5p: bool = inp5.Jump
+  buffer j5p: bool = inp5.Up > 0.0
   buffer f6p: float = inp6.Forward
   buffer r6p: float = inp6.Right
-  buffer j6p: bool = inp6.Jump
+  buffer j6p: bool = inp6.Up > 0.0
   buffer f7p: float = inp7.Forward
   buffer r7p: float = inp7.Right
-  buffer j7p: bool = inp7.Jump
+  buffer j7p: bool = inp7.Up > 0.0
 }
 
 // --- Enqueue + edge detection + char->seat ---
@@ -623,14 +623,14 @@ buffer prevHere: int = hereMask
     chosen.resize(25, "")
   }
   @label("Input Reading") chip {
-    readSeatInput(0, inp0.Forward, inp0.Right, inp0.Jump, f0p, r0p, j0p)
-    readSeatInput(1, inp1.Forward, inp1.Right, inp1.Jump, f1p, r1p, j1p)
-    readSeatInput(2, inp2.Forward, inp2.Right, inp2.Jump, f2p, r2p, j2p)
-    readSeatInput(3, inp3.Forward, inp3.Right, inp3.Jump, f3p, r3p, j3p)
-    readSeatInput(4, inp4.Forward, inp4.Right, inp4.Jump, f4p, r4p, j4p)
-    readSeatInput(5, inp5.Forward, inp5.Right, inp5.Jump, f5p, r5p, j5p)
-    readSeatInput(6, inp6.Forward, inp6.Right, inp6.Jump, f6p, r6p, j6p)
-    readSeatInput(7, inp7.Forward, inp7.Right, inp7.Jump, f7p, r7p, j7p)
+    readSeatInput(0, inp0.Forward, inp0.Right, inp0.Up > 0.0, f0p, r0p, j0p)
+    readSeatInput(1, inp1.Forward, inp1.Right, inp1.Up > 0.0, f1p, r1p, j1p)
+    readSeatInput(2, inp2.Forward, inp2.Right, inp2.Up > 0.0, f2p, r2p, j2p)
+    readSeatInput(3, inp3.Forward, inp3.Right, inp3.Up > 0.0, f3p, r3p, j3p)
+    readSeatInput(4, inp4.Forward, inp4.Right, inp4.Up > 0.0, f4p, r4p, j4p)
+    readSeatInput(5, inp5.Forward, inp5.Right, inp5.Up > 0.0, f5p, r5p, j5p)
+    readSeatInput(6, inp6.Forward, inp6.Right, inp6.Up > 0.0, f6p, r6p, j6p)
+    readSeatInput(7, inp7.Forward, inp7.Right, inp7.Up > 0.0, f7p, r7p, j7p)
   }
   dispatch()
   if phase == PH_LOBBY {

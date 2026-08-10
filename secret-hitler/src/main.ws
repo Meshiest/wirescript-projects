@@ -170,7 +170,7 @@ var logText: string = ""
 // Refresh one seat's occupant from its character port (called on enter/leave).
 mod cacheSeat(i: int, ch: character) {
   let uid = ch.GetUserId()
-  if players.length() < 10 { players.resize(10) } // one-time null-fill to length 10
+  if players.length() < 10 { players.resize(10, ch) } // one-time grow to 10; ch is a placeholder (empty seats' slot is never read — reads are keyed to the acting seat)
   ids[i] = uid
   players[i] = ch
   names[i] = if uid != "" then sanitizeName(ch.GetDisplayName()) else ""

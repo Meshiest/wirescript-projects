@@ -2411,16 +2411,16 @@ chip serviceSeat(i: int) {
 chip on tick {
   @label("Input Reading")
   chip {
-    readSeatInput(0, inp0.Forward, inp0.Right, inp0.Jump, f0p, r0p, j0p)
-    readSeatInput(1, inp1.Forward, inp1.Right, inp1.Jump, f1p, r1p, j1p)
-    readSeatInput(2, inp2.Forward, inp2.Right, inp2.Jump, f2p, r2p, j2p)
-    readSeatInput(3, inp3.Forward, inp3.Right, inp3.Jump, f3p, r3p, j3p)
-    readSeatInput(4, inp4.Forward, inp4.Right, inp4.Jump, f4p, r4p, j4p)
-    readSeatInput(5, inp5.Forward, inp5.Right, inp5.Jump, f5p, r5p, j5p)
-    readSeatInput(6, inp6.Forward, inp6.Right, inp6.Jump, f6p, r6p, j6p)
-    readSeatInput(7, inp7.Forward, inp7.Right, inp7.Jump, f7p, r7p, j7p)
-    readSeatInput(8, inp8.Forward, inp8.Right, inp8.Jump, f8p, r8p, j8p)
-    readSeatInput(9, inp9.Forward, inp9.Right, inp9.Jump, f9p, r9p, j9p)
+    readSeatInput(0, inp0.Forward, inp0.Right, inp0.Up > 0, f0p, r0p, j0p)
+    readSeatInput(1, inp1.Forward, inp1.Right, inp1.Up > 0, f1p, r1p, j1p)
+    readSeatInput(2, inp2.Forward, inp2.Right, inp2.Up > 0, f2p, r2p, j2p)
+    readSeatInput(3, inp3.Forward, inp3.Right, inp3.Up > 0, f3p, r3p, j3p)
+    readSeatInput(4, inp4.Forward, inp4.Right, inp4.Up > 0, f4p, r4p, j4p)
+    readSeatInput(5, inp5.Forward, inp5.Right, inp5.Up > 0, f5p, r5p, j5p)
+    readSeatInput(6, inp6.Forward, inp6.Right, inp6.Up > 0, f6p, r6p, j6p)
+    readSeatInput(7, inp7.Forward, inp7.Right, inp7.Up > 0, f7p, r7p, j7p)
+    readSeatInput(8, inp8.Forward, inp8.Right, inp8.Up > 0, f8p, r8p, j8p)
+    readSeatInput(9, inp9.Forward, inp9.Right, inp9.Up > 0, f9p, r9p, j9p)
   }
 
   if turnPending { turnPending = false nextTurn() }
