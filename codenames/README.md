@@ -1,13 +1,13 @@
 # Codenames
 
-**Share Code**: `t0s-g3u-k5s`
+**Play it**: [t0s-g3u-k5s](https://brickadia.com/gallery/t0s-g3u-k5s)
 
-<img src="./screenshots/reds_turn.png" height="220">
+<img src="https://user-content.brickadia.com/1055b7fd-96d1-49de-8826-333a36f4be15" height="200"> <img src="./screenshots/reds_turn.png" height="220">
 
 A complete [Codenames](https://czechgames.com/en/codenames/) game circuit written in
 [Wirescript](https://wirescript.brickadia.dev/) for [Brickadia](https://brickadia.com/).
 One controller microchip drives a physical 5x5 word board and runs the entire game for
-**2–8 players**.
+**2-8 players**.
 
 ## What it does
 
@@ -41,7 +41,7 @@ One controller microchip drives a physical 5x5 word board and runs the entire ga
 ## Board contract
 
 - **Board → controller** - 25 `press` character outputs (one per cell, giving whoever pressed
-  it) and 8 seat occupants (`redSpy`, `red0`–`red2`, `blueSpy`, `blue0`–`blue2`).
+  it) and 8 seat occupants (`redSpy`, `red0`-`red2`, `blueSpy`, `blue0`-`blue2`).
 - **Controller → board** - per cell: a `text` word label, a `covered` boolean, and a cover
   `color`. The whole board render is declarative - a reveal is just one bit set in a mask.
 - Banner, prompts, and the spymaster key grid are drawn per-player via `DisplayText`, not

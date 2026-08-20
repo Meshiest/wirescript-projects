@@ -1,36 +1,36 @@
 # Coup
 
-**Share Code**: `g43-m00-q61` (Download the prefab in-game and play!)
+**Play it**: [g43-m00-q61](https://brickadia.com/gallery/g43-m00-q61) (Download the prefab in-game and play!)
 
-<img src="./screenshots/table.png" height="200">
+<img src="https://user-content.brickadia.com/2836697c-1f5e-4a8a-baf7-c3c72dfff276" height="200"> <img src="./screenshots/table.png" height="200">
 
 A complete [Coup](https://boardgamegeek.com/boardgame/131357/coup) game circuit
 written in [Wirescript](https://wirescript.brickadia.dev/) for
 [Brickadia](https://brickadia.com/). The compiled microchip drives a physical
-board and runs the entire game for **3–10 players**.
+board and runs the entire game for **3-10 players**.
 
 ## What it does
 
-- **Seats & input** — Each seated player controls with **A / D / W / S / Space**.
+- **Seats & input** - Each seated player controls with **A / D / W / S / Space**.
   A/D move a cursor, **W** is the affirmative (confirm / allow / accept), **S**
   blocks, and **Space** challenges. Every confirmation is a deliberate double
   press, so a stray keystroke never costs a card.
-- **Full game loop** — Two-influence deal from a role deck that scales with the
+- **Full game loop** - Two-influence deal from a role deck that scales with the
   table (3/4/5 copies of each role), coin economy, and the seven actions:
   Income, Foreign Aid, Coup, Tax, Assassinate, Exchange, and Steal.
-- **Bluffing, fully modelled** — Every claimed action is challengeable. A
+- **Bluffing, fully modelled** - Every claimed action is challengeable. A
   challenge reveals whether the claim was genuine: an honest claimant reveals
   the card, shuffles it back, and draws a replacement while the challenger loses
   influence; a caught bluffer loses influence and the action is reverted.
-- **Blocks and counter-blocks** — Foreign Aid (Duke), Assassinate (Contessa),
+- **Blocks and counter-blocks** - Foreign Aid (Duke), Assassinate (Contessa),
   and Steal (Captain **or** Ambassador) can be blocked. A block is itself a
   claim: the actor may challenge or accept it, and any player may challenge it in
   turn. Both the target's decision and the actor's response happen on-board.
-- **The full ruleset** — The forced coup at 10+ coins, the two-influence
+- **The full ruleset** - The forced coup at 10+ coins, the two-influence
   penalty for a caught bluffed block, the Ambassador's exchange with the court
   deck, per-role deck counts, elimination when both influences are lost, and the
-  last-player-standing win — all resolved on the board.
-- **Robust to real play** — Absent players are skipped, disconnects mid-decision
+  last-player-standing win - all resolved on the board.
+- **Robust to real play** - Absent players are skipped, disconnects mid-decision
   are recovered by a watchdog rather than freezing the table, and a lone player
   can reset a finished or stuck game.
 
@@ -48,10 +48,10 @@ board and runs the entire game for **3–10 players**.
 
 ## Board contract
 
-- **Inputs** — ten `character` seat ports, `player0`–`player9`, wired on the
+- **Inputs** - ten `character` seat ports, `player0`-`player9`, wired on the
   right. A smaller board may omit the last four; unwired seats simply never join
   a game.
-- **Outputs** — per-seat packed integers (card0 / card1 / coins), seat bitmasks
+- **Outputs** - per-seat packed integers (card0 / card1 / coins), seat bitmasks
   (`turn`, `aim`, `ready`, `selecting`, `discarding`, `playing`, `block`), the
   deck total and per-role counts, and a `shortDeck` flag for the deck prop. Each
   seat's hidden cards and private prompts are delivered to that player only.
@@ -60,7 +60,7 @@ board and runs the entire game for **3–10 players**.
 
 Compile the sources with the
 [Wirescript compiler](https://github.com/Meshiest/wirescript) and load the
-resulting `main.brz` in Brickadia. The board must supply the `player0`–`player9`
+resulting `main.brz` in Brickadia. The board must supply the `player0`-`player9`
 seat inputs on the right and wire up the left-side outputs the circuit drives.
 
 ## Attribution
