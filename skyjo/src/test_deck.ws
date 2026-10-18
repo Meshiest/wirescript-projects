@@ -4,7 +4,6 @@ import { deckBuild, deckDraw, discardPush, discardTop } from "deck"
 var d: int[]
 var disc: int[]
 
-let start = ReadBrickGrid()
 
 mod drainOne(arr: int[], value: int) -> int {
   let f = arr.find(value)
@@ -39,7 +38,7 @@ mod countVal(arr: int[], value: int) -> int {
   return n
 }
 
-on start {
+on Loaded() {
   deckBuild(d)
   let c1 = if d.length() != 150 then "len=${d.length()} exp=150\n" else ""
   let c2 = if countVal(d, -2) != 5 then "n-2=${countVal(d, -2)} exp=5\n" else ""

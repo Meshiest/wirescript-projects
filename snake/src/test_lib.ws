@@ -12,9 +12,8 @@ mod check(ok: bool, label: string) {
   if ok { pass = pass + 1 } else { fails = fails .. label .. " " }
 }
 
-let start = ReadBrickGrid()
 
-on start {
+on Loaded() {
   pass = 0
   total = 0
   fails = ""

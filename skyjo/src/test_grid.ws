@@ -7,7 +7,6 @@ var gv: int[]   // value mirror, exactly as main maintains cellVal
 var scr: int[]  // handSum scratch (slice target)
 var disc: int[]
 
-let start = ReadBrickGrid()
 
 // Fill a 12-cell hand at base 0 with all DOWN, value 0.
 mod resetHand(a: int[]) {
@@ -20,7 +19,7 @@ mod resetVals(a: int[]) {
   a.resize(12, 0)
 }
 
-on start {
+on Loaded() {
   disc.clear()
   resetHand(g) resetVals(gv)
   // column 0 = slots 0,4,8 all UP value 7 -> clears

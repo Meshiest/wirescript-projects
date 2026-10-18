@@ -50,9 +50,8 @@ mod checkLevel(i: int, label: string) {
   checkSpawns(lvl, label)
 }
 
-let start = ReadBrickGrid()
 
-on start {
+on Loaded() {
   pass = 0
   total = 0
   fails = ""

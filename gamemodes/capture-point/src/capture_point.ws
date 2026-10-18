@@ -25,7 +25,7 @@ var teamLookup: Map<string, string> = {
 let progress = "||||||||||||||||||||||||||||||"
 let progLen = progress.Length()
 
-let init = ReadBrickGrid()
+let init = Loaded()
 
 on RoundStart() {
   pointTeam = ""

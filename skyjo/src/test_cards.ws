@@ -3,9 +3,8 @@ import {
   ST_EMPTY, ST_DOWN, ST_UP, packCell, cellState, cellValue, cellColor, cellText,
 } from "cards"
 
-let start = ReadBrickGrid()
 
-on start {
+on Loaded() {
   let p = packCell(ST_UP, 7)
   let c1 = if cellState(p) != ST_UP then "state=${cellState(p)} exp=${ST_UP}\n" else ""
   let c2 = if cellValue(p) != 7 then "value=${cellValue(p)} exp=7\n" else ""

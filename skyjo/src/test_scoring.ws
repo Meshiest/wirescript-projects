@@ -4,9 +4,8 @@ import { enderScore, maxTotal, lowestSeat } from "scoring"
 var rs: int[]
 var tot: int[]
 
-let start = ReadBrickGrid()
 
-on start {
+on Loaded() {
   // 3 players (mask 0b111 = 7). Ender = seat 0.
   rs.clear()
   rs.resize(8, 0)

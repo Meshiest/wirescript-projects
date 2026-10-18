@@ -3,9 +3,8 @@
 import { CARD_NONE, CARD_DUKE, CARD_ASSASSIN, CARD_AMBASSADOR, CARD_CAPTAIN,
   CARD_CONTESSA, CARD_HIDDEN, ROLE_COUNT, cardName, cardText, cardIcon, cardTextColored } from "cards"
 
-let start = ReadBrickGrid()
 
-on start {
+on Loaded() {
   let c1 = if CARD_NONE != 0 then "CARD_NONE=${CARD_NONE} exp=0\n" else ""
   let c2 = if CARD_HIDDEN != 15 then "CARD_HIDDEN=${CARD_HIDDEN} exp=15\n" else ""
   let c3 = if ROLE_COUNT != 5 then "ROLE_COUNT=${ROLE_COUNT} exp=5\n" else ""

@@ -6,10 +6,9 @@ import {
   other, coverColorOf, glyphHexOf, classifyGuess, buildRoles,
 } from "key"
 
-let start = ReadBrickGrid()
 var roles: int[] = []
 
-on start {
+on Loaded() {
   buildRoles(roles, ROLE_RED)
   let p1 = roles.length() == 25 && roles.get(0).Value == ROLE_RED && roles.get(8).Value == ROLE_RED
   let p2 = roles.get(9).Value == ROLE_BLUE && roles.get(16).Value == ROLE_BLUE
