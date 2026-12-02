@@ -1,5 +1,5 @@
-// The 150-card Skyjo deck: values -2..12. No loops -> the distribution is
-// unrolled; deckAddCopies uses resize to add `copies` elements at once.
+// The 150-card Skyjo deck: values -2..12, five -2s, fifteen 0s and ten of
+// every other value. deckAddCopies uses resize to add `copies` elements at once.
 mod deckAddCopies(d: int[], value: int, copies: int) {
   static var pending: int[]
   pending.clear()
@@ -9,21 +9,10 @@ mod deckAddCopies(d: int[], value: int, copies: int) {
 
 mod deckBuild(d: int[]) {
   d.clear()
-  deckAddCopies(d, -2, 5)
-  deckAddCopies(d, -1, 10)
-  deckAddCopies(d, 0, 15)
-  deckAddCopies(d, 1, 10)
-  deckAddCopies(d, 2, 10)
-  deckAddCopies(d, 3, 10)
-  deckAddCopies(d, 4, 10)
-  deckAddCopies(d, 5, 10)
-  deckAddCopies(d, 6, 10)
-  deckAddCopies(d, 7, 10)
-  deckAddCopies(d, 8, 10)
-  deckAddCopies(d, 9, 10)
-  deckAddCopies(d, 10, 10)
-  deckAddCopies(d, 11, 10)
-  deckAddCopies(d, 12, 10)
+  for v in -2..13 {
+    let copies = if v == -2 then 5 else if v == 0 then 15 else 10
+    deckAddCopies(d, v, copies)
+  }
   d.shuffle()
 }
 
@@ -56,9 +45,8 @@ mod deckDraw(d: int[], discard: int[]) -> int {
 }
 
 // Bare pop, no reshuffle — for draws guaranteed non-empty (the initial deal +
-// discard seed draw 97 of 150, so the deck can't empty). Using this instead of
-// deckDraw at those 97 unrolled sites avoids inlining reshuffleDiscard's
-// append/clear/shuffle block 97 times (~a third of the deck-op gates).
+// discard seed draw 97 of 150, so the deck can't empty), so the deal carries no
+// copy of reshuffleDiscard's append/clear/shuffle block.
 mod deckPop(d: int[]) -> int {
   let popped = d.pop()
   return if popped.IsEmpty then 0 else popped.Value

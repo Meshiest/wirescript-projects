@@ -1,11 +1,11 @@
-// Test: win predicates. Pulse `start`; result to chat.
+// Test: win predicates. Runs on load (or pulse `start`); result to chat.
 
 import { R_FASC, R_HITLER, R_LIB } from "powers"
 import { WIN_FASC, WIN_LIB, WIN_NONE, electionWinner, executionWinner, policyWinner } from "outcome"
 
 in start: exec
 
-on start {
+mod runChecks() {
   // -- Policy track wins --
   let c1 = if policyWinner(4, 5) != WIN_NONE then "pol_4_5 exp=none\n" else ""
   let c2 = if policyWinner(5, 3) != WIN_LIB then "pol_5_3 exp=lib\n" else ""
@@ -26,3 +26,6 @@ on start {
   let ok = if msg == "" then "ok" else msg
   BroadcastChatMessage("sh_outcome: ${ok}")
 }
+
+on Loaded() { runChecks() }
+on start { runChecks() }

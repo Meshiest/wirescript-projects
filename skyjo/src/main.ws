@@ -1,6 +1,8 @@
 @fold
 
-import { ST_EMPTY, ST_DOWN, ST_UP, packCell, cellState, cellValue, cellColor, cellText } from "cards"
+import {
+  ST_EMPTY, ST_DOWN, ST_UP, packCell, cellState, cellValue, cellColor, cellText,
+} from "cards"
 import { deckBuild, deckDraw, deckPop, discardPush, discardTop } from "deck"
 import { columnClear, handAllUp, handSum } from "grid"
 import { enderScore, lowestSeat } from "scoring"
@@ -49,9 +51,9 @@ let NO_CARD = -99
 // --- Core state ---
 var grid: int[] // 8*12 packed cells; sized to 96 on first tick
 var cellVal: int[] // value mirror of grid: each cell's face-up score (0 for
-                     // down/empty/cleared). Lets handSum be a slice+sum (2 gates)
-                     // instead of decoding+adding 12 packed cells (~80 gates).
-var sumTmp: int[]  // caller-owned scratch for handSum's slice+sum
+// down/empty/cleared). Lets handSum be a slice+sum (2 gates)
+// instead of decoding+adding 12 packed cells (~80 gates).
+var sumTmp: int[] // caller-owned scratch for handSum's slice+sum
 var deck: int[]
 var discard: int[]
 var scoreTotal: int[] = [0, 0, 0, 0, 0, 0, 0, 0]
@@ -66,18 +68,11 @@ var enderSeat: int = -1
 var finalMask: int = 0
 var playingMask: int = 0
 var setupFlips: int[] = [0, 0, 0, 0, 0, 0, 0, 0] // per-seat setup flip count
-
-var dirtyQ: int[]                              // seat slots pending a board push
+var dirtyQ: int[] // seat slots pending a board push
 var allSeats: int[] = [0, 1, 2, 3, 4, 5, 6, 7] // markAll appends this in one op
 var turnPending: bool = false
 var resetPending: bool = false
 var gridReady: bool = false
-
-// Free-running per-frame counter. `chip on tick` fires when `tick` changes, and
-// the body reads `tick % 8` for round-robin HUD service — so this self-
-// incrementing buffer is REQUIRED (there is no built-in `tick` symbol). Declared
-// before `chip on tick` (WS021).
-buffer tick: int = tick + 1
 
 // --- Central outputs ---
 var vDiscardColor: color = Color(0.133, 0.133, 0.133, 1.0)
@@ -123,41 +118,37 @@ var cardsBuf7: int[]
 let hereMask = seat0 + seat1 * 2 + seat2 * 4 + seat3 * 8
   + seat4 * 16 + seat5 * 32 + seat6 * 64 + seat7 * 128
 
+// Free-running per-frame counter. `chip on tick` fires when `tick` changes, and
+// the body reads `tick % 8` for round-robin HUD service — so this self-
+// incrementing buffer is REQUIRED (there is no built-in `tick` symbol). Declared
+// before `chip on tick` (WS021).
+buffer tick: int = tick + (hereMask != 0)
+
 // --- Central input append-queue (spec §2) ---
 var inputQueue: int[]
-mod enqueue(seat: int, slot: int) {
-  if ((hereMask >> seat) & 1) == 0 { return }
+fn enqueue(seat: int, slot: int, here: int) {
+  if ((here >> seat) & 1) == 0 { return }
   if inputQueue.length() < 32 {
     inputQueue.push(phase * 512 + seat * 16 + slot)
   }
 }
-on press0 { enqueue(0, slot0) }
-on press1 { enqueue(1, slot1) }
-on press2 { enqueue(2, slot2) }
-on press3 { enqueue(3, slot3) }
-on press4 { enqueue(4, slot4) }
-on press5 { enqueue(5, slot5) }
-on press6 { enqueue(6, slot6) }
-on press7 { enqueue(7, slot7) }
+on press0 { enqueue(0, slot0, hereMask) }
+on press1 { enqueue(1, slot1, hereMask) }
+on press2 { enqueue(2, slot2, hereMask) }
+on press3 { enqueue(3, slot3, hereMask) }
+on press4 { enqueue(4, slot4, hereMask) }
+on press5 { enqueue(5, slot5, hereMask) }
+on press6 { enqueue(6, slot6, hereMask) }
+on press7 { enqueue(7, slot7, hereMask) }
 
 // Central pile buttons: gated to the turn-holder, enqueued as slots 13/14.
 let SLOT_DRAW = 13
 let SLOT_TAKE = 14
-let SLOT_W = 15   // ready/ack/reset (W key), routed through the same input queue
+let SLOT_W = 15 // ready/ack/reset (W key), routed through the same input queue
 var drawPrevHeld: bool = false
 var takePrevHeld: bool = false
-mod seatOfTurn() -> character {
-  if turnSeat == 0 { return seat0 }
-  if turnSeat == 1 { return seat1 }
-  if turnSeat == 2 { return seat2 }
-  if turnSeat == 3 { return seat3 }
-  if turnSeat == 4 { return seat4 }
-  if turnSeat == 5 { return seat5 }
-  if turnSeat == 6 { return seat6 }
-  return seat7
-}
-mod turnHolderIs(c: character) -> bool {
-  return (phase == PH_TURN || phase == PH_FINAL) && c == seatOfTurn()
+mod turnHolderIs(c: character, turnChar: character) -> bool {
+  return (phase == PH_TURN || phase == PH_FINAL) && c == turnChar
 }
 
 // Flip a face-down grid cell to face-up. The value was assigned at deal time and
@@ -168,7 +159,7 @@ mod flipCell(s: int, k: int) {
   if cellState(p) != ST_DOWN { return }
   let v = cellValue(p)
   grid[idx] = packCell(ST_UP, v)
-  cellVal[idx] = v            // mirror: now face-up, contributes its value
+  cellVal[idx] = v // mirror: now face-up, contributes its value
 }
 
 // Flip seat s's cell k IF it is face-down (mirrors cellVal exactly like flipCell);
@@ -185,18 +176,9 @@ mod flipDownAt(s: int, k: int) -> bool {
 // Flip this seat's first remaining face-down cell -- the auto-flip penalty for a
 // player who leaves mid-turn after drawing (they can't dodge the flip by bailing).
 mod flipFirstDown(s: int) {
-  if flipDownAt(s, 0) { return }
-  if flipDownAt(s, 1) { return }
-  if flipDownAt(s, 2) { return }
-  if flipDownAt(s, 3) { return }
-  if flipDownAt(s, 4) { return }
-  if flipDownAt(s, 5) { return }
-  if flipDownAt(s, 6) { return }
-  if flipDownAt(s, 7) { return }
-  if flipDownAt(s, 8) { return }
-  if flipDownAt(s, 9) { return }
-  if flipDownAt(s, 10) { return }
-  if flipDownAt(s, 11) { return }
+  for k in 0..12 {
+    if flipDownAt(s, k) { break }
+  }
 }
 
 // > **Value model (faithful deck economy):** cards get their real values at deal
@@ -218,8 +200,11 @@ mod seatFlips(i: int) -> int {
 }
 
 mod setupDone() -> bool {
-  return seatFlips(0) >= 2 && seatFlips(1) >= 2 && seatFlips(2) >= 2 && seatFlips(3) >= 2
-    && seatFlips(4) >= 2 && seatFlips(5) >= 2 && seatFlips(6) >= 2 && seatFlips(7) >= 2
+  var done = true
+  for i in 0..8 {
+    if seatFlips(i) < 2 { done = false }
+  }
+  return done
 }
 
 // Highest revealed 2-card sum starts; tie -> lowest seat index. Each seat bids
@@ -234,14 +219,10 @@ mod starterBid(i: int) -> int {
 mod pickStarter() {
   var bs: int = -1
   var bv: int = -2147483648
-  let s0 = starterBid(0) if s0 > bv { bs = 0 bv = s0 }
-  let s1 = starterBid(1) if s1 > bv { bs = 1 bv = s1 }
-  let s2 = starterBid(2) if s2 > bv { bs = 2 bv = s2 }
-  let s3 = starterBid(3) if s3 > bv { bs = 3 bv = s3 }
-  let s4 = starterBid(4) if s4 > bv { bs = 4 bv = s4 }
-  let s5 = starterBid(5) if s5 > bv { bs = 5 bv = s5 }
-  let s6 = starterBid(6) if s6 > bv { bs = 6 bv = s6 }
-  let s7 = starterBid(7) if s7 > bv { bs = 7 bv = s7 }
+  for i in 0..8 {
+    let b = starterBid(i)
+    if b > bv { bs = i bv = b }
+  }
   turnSeat = if bs < 0 then 0 else bs
   phase = PH_TURN
   markAll()
@@ -265,7 +246,7 @@ mod swapInto(s: int, k: int) {
   // the discard face-up, and the held card takes its place face-up.
   let oldVal = cellValue(grid[idx])
   grid[idx] = packCell(ST_UP, heldCard)
-  cellVal[idx] = heldCard      // mirror: cell now holds the swapped-in card
+  cellVal[idx] = heldCard // mirror: cell now holds the swapped-in card
   discardPush(discard, oldVal)
   heldCard = NO_CARD
   heldSource = HELD_NONE
@@ -274,7 +255,7 @@ mod swapInto(s: int, k: int) {
 // Resolve a hand after a card changes: clear completed columns, and if the seat is
 // now all face-up, open the final lap. Shared by afterAction and the abandon
 // auto-flip in advanceTurn (which resolves WITHOUT queueing another advance).
-mod resolveHand(s: int) {
+fn resolveHand(s: int) {
   columnClear(grid, cellVal, s*12, discard)
   if handAllUp(grid, s*12) && enderSeat < 0 {
     enderSeat = s
@@ -418,9 +399,9 @@ mod ackScore(i: int) {
 // W rising edge -> enqueue as SLOT_W. The queue's single dequeue routes it to
 // handleW ONCE per tick, so the expensive ack / reset paths inline a single time
 // rather than once per seat (8x). enqueue already gates on occupancy + queue cap.
-mod readyEdge(i: int, fwd: float, fprev: float) {
-  if fwd <= 0.5 || fprev > 0.5 { return }   // W rising edge only
-  enqueue(i, SLOT_W)
+fn readyEdge(i: int, fwd: float, fprev: float, here: int) {
+  if fwd <= 0.5 || fprev > 0.5 { return } // W rising edge only
+  enqueue(i, SLOT_W, here)
 }
 
 // Phase logic for a dequeued W press (inlined once). Toggle ready in
@@ -448,21 +429,12 @@ mod revealCell(s: int, k: int) {
     cellVal[idx] = v
   }
 }
-mod revealAll(s: int) {
-  revealCell(s, 0) revealCell(s, 1) revealCell(s, 2) revealCell(s, 3)
-  revealCell(s, 4) revealCell(s, 5) revealCell(s, 6) revealCell(s, 7)
-  revealCell(s, 8) revealCell(s, 9) revealCell(s, 10) revealCell(s, 11)
-}
-
 mod revealPlaying() {
-  if ((playingMask >> 0) & 1) == 1 { revealAll(0) }
-  if ((playingMask >> 1) & 1) == 1 { revealAll(1) }
-  if ((playingMask >> 2) & 1) == 1 { revealAll(2) }
-  if ((playingMask >> 3) & 1) == 1 { revealAll(3) }
-  if ((playingMask >> 4) & 1) == 1 { revealAll(4) }
-  if ((playingMask >> 5) & 1) == 1 { revealAll(5) }
-  if ((playingMask >> 6) & 1) == 1 { revealAll(6) }
-  if ((playingMask >> 7) & 1) == 1 { revealAll(7) }
+  for s in 0..8 {
+    if ((playingMask >> s) & 1) == 1 {
+      for k in 0..12 { revealCell(s, k) }
+    }
+  }
 }
 
 mod sumSeat(i: int) {
@@ -477,13 +449,11 @@ mod scoreRound() {
   revealPlaying()
   roundScore.clear()
   roundScore.resize(8, 0)
-  sumSeat(0) sumSeat(1) sumSeat(2) sumSeat(3)
-  sumSeat(4) sumSeat(5) sumSeat(6) sumSeat(7)
+  for i in 0..8 { sumSeat(i) }
   // ender doubling
   if enderSeat >= 0 { roundScore[enderSeat] = enderScore(roundScore, enderSeat, playingMask) }
   // fold into cumulative totals
-  foldSeat(0) foldSeat(1) foldSeat(2) foldSeat(3)
-  foldSeat(4) foldSeat(5) foldSeat(6) foldSeat(7)
+  for i in 0..8 { foldSeat(i) }
   // STAY in PH_SCORE showing the revealed board + final scores. Players press W
   // to acknowledge; finishScore (via ackScore) then advances to the next round's
   // lobby or to game over. readyMask is reused as the ack mask.
@@ -495,19 +465,15 @@ mod scoreRound() {
 // Advance to the next occupied seat; in PH_FINAL, stop after everyone else has
 // had their one last turn.
 // `from` is a RESERVED KEYWORD (import..from) — the param is `fromSeat`.
-mod nextOccupied(fromSeat: int) -> int {
-  let active = playingMask & hereMask
-  var i = fromSeat
-  i = (i + 1) % 8
-  // unrolled scan of up to 8 seats for the next active (playing AND here) bit
-  if ((active >> i) & 1) == 1 { return i }
-  i = (i + 1) % 8 if ((active >> i) & 1) == 1 { return i }
-  i = (i + 1) % 8 if ((active >> i) & 1) == 1 { return i }
-  i = (i + 1) % 8 if ((active >> i) & 1) == 1 { return i }
-  i = (i + 1) % 8 if ((active >> i) & 1) == 1 { return i }
-  i = (i + 1) % 8 if ((active >> i) & 1) == 1 { return i }
-  i = (i + 1) % 8 if ((active >> i) & 1) == 1 { return i }
-  return fromSeat
+// `active` is the playing AND present mask.
+fn nextOccupied(fromSeat: int, active: int) -> int {
+  var next = fromSeat
+  // scan the 7 other seats, in order after fromSeat, for the next active bit
+  for j in 1..8 {
+    let i = (fromSeat + j) % 8
+    if ((active >> i) & 1) == 1 { next = i break }
+  }
+  return next
 }
 
 mod advanceTurn() {
@@ -533,15 +499,16 @@ mod advanceTurn() {
       return
     }
   }
-  turnSeat = nextOccupied(turnSeat)
+  turnSeat = nextOccupied(turnSeat, playingMask & hereMask)
   // skip the ender during PH_FINAL (they already went all-up)
-  if phase == PH_FINAL && turnSeat == enderSeat { turnSeat = nextOccupied(turnSeat) }
+  if phase == PH_FINAL && turnSeat == enderSeat { turnSeat = nextOccupied(turnSeat, playingMask & hereMask) }
   markAll()
 }
 
-mod bitCount(m: int) -> int {
-  return (m & 1) + ((m >> 1) & 1) + ((m >> 2) & 1) + ((m >> 3) & 1)
-    + ((m >> 4) & 1) + ((m >> 5) & 1) + ((m >> 6) & 1) + ((m >> 7) & 1)
+fn bitCount(m: int) -> int {
+  var n: int = 0
+  for i in 0..8 { n += (m >> i) & 1 }
+  return n
 }
 
 // Deal 12 face-down cards, each carrying its real (hidden) value drawn from the
@@ -550,20 +517,12 @@ mod bitCount(m: int) -> int {
 mod dealCell(s: int, k: int) {
   grid[s*12 + k] = packCell(ST_DOWN, deckPop(deck))
 }
-mod dealSeat(s: int) {
-  dealCell(s, 0) dealCell(s, 1) dealCell(s, 2) dealCell(s, 3)
-  dealCell(s, 4) dealCell(s, 5) dealCell(s, 6) dealCell(s, 7)
-  dealCell(s, 8) dealCell(s, 9) dealCell(s, 10) dealCell(s, 11)
-}
 mod dealPlayingSeats() {
-  if ((playingMask >> 0) & 1) == 1 { dealSeat(0) }
-  if ((playingMask >> 1) & 1) == 1 { dealSeat(1) }
-  if ((playingMask >> 2) & 1) == 1 { dealSeat(2) }
-  if ((playingMask >> 3) & 1) == 1 { dealSeat(3) }
-  if ((playingMask >> 4) & 1) == 1 { dealSeat(4) }
-  if ((playingMask >> 5) & 1) == 1 { dealSeat(5) }
-  if ((playingMask >> 6) & 1) == 1 { dealSeat(6) }
-  if ((playingMask >> 7) & 1) == 1 { dealSeat(7) }
+  for s in 0..8 {
+    if ((playingMask >> s) & 1) == 1 {
+      for k in 0..12 { dealCell(s, k) }
+    }
+  }
 }
 
 mod dealRound() {
@@ -626,13 +585,11 @@ mod pushSeat(s: int, buf: int[]) {
   // blank. The board isn't dealt yet, so we don't read grid here.
   if phase == PH_LOBBY || phase == PH_GAMEOVER {
     let back = if ((readyMask >> s) & 1) == 1 then packCell(ST_DOWN, 0) else packCell(ST_EMPTY, 0)
-    buf.resize(12, back)              // 12 identical backs (buf was just cleared)
-    buf.push(packCell(ST_EMPTY, 0))   // drawn slot: empty in lobby
+    buf.resize(12, back) // 12 identical backs (buf was just cleared)
+    buf.push(packCell(ST_EMPTY, 0)) // drawn slot: empty in lobby
     return
   }
-  fillCellFor(buf, s, 0) fillCellFor(buf, s, 1) fillCellFor(buf, s, 2) fillCellFor(buf, s, 3)
-  fillCellFor(buf, s, 4) fillCellFor(buf, s, 5) fillCellFor(buf, s, 6) fillCellFor(buf, s, 7)
-  fillCellFor(buf, s, 8) fillCellFor(buf, s, 9) fillCellFor(buf, s, 10) fillCellFor(buf, s, 11)
+  for k in 0..12 { fillCellFor(buf, s, k) }
   buf.push(drawnCellFor(s))
 }
 
@@ -662,19 +619,14 @@ mod updateCentral() {
   } else {
     let top = discardTop(discard)
     vDiscardColor = cellColor(packCell(ST_UP, top))
-    vDiscardText = cellText(packCell(ST_UP, top))   // 0 -> "O", same as the cards
+    vDiscardText = cellText(packCell(ST_UP, top)) // 0 -> "O", same as the cards
   }
   vDeckCount = deck.length()
 }
 mod seatOfIndex(i: int) -> character {
-  if i == 0 { return seat0 }
-  if i == 1 { return seat1 }
-  if i == 2 { return seat2 }
-  if i == 3 { return seat3 }
-  if i == 4 { return seat4 }
-  if i == 5 { return seat5 }
-  if i == 6 { return seat6 }
-  return seat7
+  return if i == 0 then seat0 else if i == 1 then seat1 else if i == 2 then seat2
+    else if i == 3 then seat3 else if i == 4 then seat4 else if i == 5 then seat5
+    else if i == 6 then seat6 else seat7
 }
 
 mod sanitizeName(s: string) -> string {
@@ -692,26 +644,26 @@ mod seatName(i: int) -> string {
 
 // The action prompt (middle slot). Ready state is green/red here; the title,
 // ready count, and whose-turn live in the banner (top slot) via bannerText.
-mod promptFor(i: int) -> string {
+mod promptFor(i: int, turnName: string) -> string {
   if phase == PH_GAMEOVER {
     return if ((readyMask >> i) & 1) == 1
-      then 'You are <color="8f8"><b>READY</></> - tap <b>W</> to unready'
-      else 'Tap <b>W</> to start a new game'
+      then 'You are <color="8f8"><b>READY</></> - tap <b>forward</> (<inputAxis>MoveForward</>) to unready'
+      else 'Tap <b>forward</> (<inputAxis>MoveForward</>) to start a new game'
   }
   if phase == PH_LOBBY {
     let seated = bitCount(hereMask)
     let ready = bitCount(readyMask & hereMask)
     return if ((readyMask >> i) & 1) == 1
-      then 'You are <color="8f8"><b>READY</></> (${ready}/${seated}) - tap <b>W</> to unready'
-      else 'You are <color="f66"><b>NOT READY</></> (${ready}/${seated}) - tap <b>W</> to ready up'
+      then 'You are <color="8f8"><b>READY</></> (${ready}/${seated}) - tap <b>forward</> (<inputAxis>MoveForward</>) to unready'
+      else 'You are <color="f66"><b>NOT READY</></> (${ready}/${seated}) - tap <b>forward</> (<inputAxis>MoveForward</>) to ready up'
   }
   if phase == PH_SETUP { return "Flip 2 cards to start (${setupFlips[i]}/2)" }
   if phase == PH_SCORE {
     return if ((readyMask >> i) & 1) == 1
       then 'Ready for next round (${bitCount(readyMask & playingMask & hereMask)}/${bitCount(playingMask & hereMask)}) - waiting...'
-      else 'Round over - tap <b>W</> to continue'
+      else 'Round over - tap <b>forward</> (<inputAxis>MoveForward</>) to continue'
   }
-  if i != turnSeat { return "Waiting for ${seatName(turnSeat)}" }
+  if i != turnSeat { return "Waiting for ${turnName}" }
   if mustFlip { return "Flip a face-down card" }
   if heldCard != NO_CARD {
     return if heldSource == SRC_DECK
@@ -723,9 +675,9 @@ mod promptFor(i: int) -> string {
 
 // Banner (top slot): styled title + ready count in the lobby, the winner at
 // game over, and whose-turn during play (stolen from coup/secret-hitler).
-mod bannerText(i: int) -> string {
+mod bannerText(i: int, turnName: string) -> string {
   if phase == PH_LOBBY {
-    return '<size="42"><font="orbitron">SKYJO</></><br>Sit and tap <b>W</> to ready (2-8 players) - ${bitCount(readyMask & hereMask)}/${bitCount(hereMask)} ready'
+    return '<size="42"><font="orbitron">SKYJO</></><br>Sit and tap <b>forward</> (<inputAxis>MoveForward</>) to ready (2-8 players) - ${bitCount(readyMask & hereMask)}/${bitCount(hereMask)} ready'
   }
   if phase == PH_GAMEOVER {
     let w = lowestSeat(scoreTotal, playingMask)
@@ -735,15 +687,15 @@ mod bannerText(i: int) -> string {
     return '<size="36"><font="orbitron">SKYJO</></><br>Flip 2 cards to begin'
   }
   if phase == PH_SCORE {
-    return '<size="36"><font="orbitron">ROUND OVER</></><br>Final scores below - tap <b>W</> to continue'
+    return '<size="36"><font="orbitron">ROUND OVER</></><br>Final scores below - tap <b>forward</> (<inputAxis>MoveForward</>) to continue'
   }
   if phase == PH_FINAL {
     return if i == turnSeat
       then '<size="34"><color="ff8"><b>YOUR LAST TURN!</></></>'
-      else '<size="28"><color="ff8">Final round</> - ${seatName(turnSeat)} takes their last turn'
+      else '<size="28"><color="ff8">Final round</> - ${turnName} takes their last turn'
   }
   if i == turnSeat { return '<size="34"><color="8f8"><b>YOUR TURN</></></>' }
-  return '<size="28">${seatName(turnSeat)} to play</>'
+  return '<size="28">${turnName} to play</>'
 }
 
 let TID_BANNER = 4
@@ -754,12 +706,13 @@ let HUD_LIFE = 5.0
 mod serviceSeat(i: int) {
   if ((hereMask >> i) & 1) == 0 { return }
   let ch = seatOfIndex(i)
-  ch.DisplayText(bannerText(i), textId = TID_BANNER, positionX = 0.0, positionY = -30.0,
+  let turnName = seatName(turnSeat)
+  ch.DisplayText(bannerText(i, turnName), textId = TID_BANNER, positionX = 0.0, positionY = -30.0,
     fontSize = 24, lifetime = HUD_LIFE, justify = "Center", anchorY = 0.25)
-  ch.DisplayText(promptFor(i), textId = TID_PROMPT, positionX = 0.0, positionY = 60.0,
+  ch.DisplayText(promptFor(i, turnName), textId = TID_PROMPT, positionX = 0.0, positionY = 60.0,
     fontSize = 20, lifetime = HUD_LIFE, justify = "Center", anchorY = 0.5)
   ch.DisplayText("Round ${roundScore[i]}  Total ${scoreTotal[i]}", textId = TID_SCORE,
-    positionX = 0.0, positionY = -40.0, fontSize = 18, lifetime = HUD_LIFE,
+    positionY = -40.0, fontSize = 18, lifetime = HUD_LIFE,
     justify = "Center", anchorY = 0.8)
 }
 
@@ -771,14 +724,14 @@ chip on tick {
 
   @label("Ready input")
   chip {
-    readyEdge(0, inp0.Forward, f0)
-    readyEdge(1, inp1.Forward, f1)
-    readyEdge(2, inp2.Forward, f2)
-    readyEdge(3, inp3.Forward, f3)
-    readyEdge(4, inp4.Forward, f4)
-    readyEdge(5, inp5.Forward, f5)
-    readyEdge(6, inp6.Forward, f6)
-    readyEdge(7, inp7.Forward, f7)
+    readyEdge(0, inp0.Forward, f0, hereMask)
+    readyEdge(1, inp1.Forward, f1, hereMask)
+    readyEdge(2, inp2.Forward, f2, hereMask)
+    readyEdge(3, inp3.Forward, f3, hereMask)
+    readyEdge(4, inp4.Forward, f4, hereMask)
+    readyEdge(5, inp5.Forward, f5, hereMask)
+    readyEdge(6, inp6.Forward, f6, hereMask)
+    readyEdge(7, inp7.Forward, f7, hereMask)
   }
 
   // Skip an absent turn-holder: if the current player has left their seat, force
@@ -790,7 +743,9 @@ chip on tick {
   // absent seat done, but no flip event fires to re-check setupDone), so
   // re-evaluate it every tick to avoid a stall. pickStarter's phase=PH_TURN
   // makes this self-clearing.
-  if phase == PH_SETUP && setupDone() { pickStarter() }
+  if phase == PH_SETUP {
+    if setupDone() { pickStarter() }
+  }
 
   if turnPending { turnPending = false advanceTurn() }
 
@@ -798,10 +753,11 @@ chip on tick {
   // advanceTurn so a same-tick pile press attributes to the CURRENT (post-
   // advance) turn-holder. Plain vars (not buffers) so the prev-state update is
   // explicit.
-  let drawNow = turnHolderIs(drawBtn)
+  let turnChar = seatOfIndex(turnSeat)
+  let drawNow = turnHolderIs(drawBtn, turnChar)
   if drawNow && !drawPrevHeld { inputQueue.push(phase * 512 + turnSeat * 16 + SLOT_DRAW) }
   drawPrevHeld = drawNow
-  let takeNow = turnHolderIs(discardBtn)
+  let takeNow = turnHolderIs(discardBtn, turnChar)
   if takeNow && !takePrevHeld { inputQueue.push(phase * 512 + turnSeat * 16 + SLOT_TAKE) }
   takePrevHeld = takeNow
 

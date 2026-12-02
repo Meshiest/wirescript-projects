@@ -1,0 +1,196 @@
+[alice text 2] <size="42"><font="Gotfridus">SECRET HITLER</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (5-10 players)
+[alice text 6] 
+[alice text 5] You are <color="f66"><b>NOT READY</></> (0/5)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready
+[alice status] Ready
+[bob status] Ready
+[carol status] Ready
+[dave status] Ready
+[alice text 5] You are <color="8f8"><b>READY</></> (4/5)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to unready - starts when all ready
+[alice status] Not ready
+[alice status] Ready
+[erin status] Ready
+phase=1 n=5 pres=-1 chanc=-1 nom=-1 sel=-1 hi=-1 arm=false lib=0 fasc=0 tracker=0 left=0 voted=0 yes=0 ready=0 play=31 dead=0 inv=0 power=0 picked=-1 special=-1 veto=0 win=0 draw=17 discard=0 hand= rolesum=3
+board pres=0 chanc=0 sel=0 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=17 discardN=0 tracker=0
+log  |  |  |  |  |  |  | <b>Secret Hitler</> - 5 players. Dealing roles...
+[carol text 2] <b>NIGHT PHASE</> - check your role, tap <b>forward</> (<inputAxis>MoveForward</>) to continue (5 left)
+[carol text 6] 
+[carol text 90] You are <color="f66"><b>FASCIST</></><br>Team: <b>Carol</>, <color="ff0"><b>Dave</></> (Hitler)
+[carol text 5] Tap <b>forward</> (<inputAxis>MoveForward</>) to acknowledge your role
+[dave text 2] <b>NIGHT PHASE</> - check your role, tap <b>forward</> (<inputAxis>MoveForward</>) to continue (5 left)
+[dave text 6] 
+[dave text 90] You are <color="f00"><b>HITLER</></><br>Your fascist: <b>Carol</>
+[dave text 5] Tap <b>forward</> (<inputAxis>MoveForward</>) to acknowledge your role
+[alice status] Ready
+[bob status] Ready
+[carol status] Ready
+[dave status] Ready
+[erin status] Ready
+phase=2 n=5 pres=0 chanc=-1 nom=-1 sel=1 hi=-1 arm=false lib=0 fasc=0 tracker=0 left=0 voted=0 yes=0 ready=0 play=31 dead=0 inv=0 power=0 picked=-1 special=-1 veto=0 win=0 draw=17 discard=0 hand= rolesum=3
+board pres=1 chanc=2 sel=0 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=17 discardN=0 tracker=0
+log  |  |  |  |  |  |  | President <b>Alice</> must nominate a Chancellor.
+[alice text 2] President <b>Alice</> is nominating a Chancellor
+[alice text 90] You are <color="68f"><b>LIBERAL</></>
+[alice text 5] Nominate <b>Carol</>?<br>Press <b>forward</> (<inputAxis>MoveForward</>) again to confirm (or <inputAxis>MoveLeft</> to change)
+phase=3 n=5 pres=0 chanc=-1 nom=2 sel=2 hi=-1 arm=false lib=0 fasc=0 tracker=0 left=5 voted=0 yes=0 ready=0 play=31 dead=0 inv=0 power=0 picked=-1 special=-1 veto=0 win=0 draw=17 discard=0 hand= rolesum=3
+board pres=1 chanc=4 sel=0 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=17 discardN=0 tracker=0
+log  |  |  |  |  |  | President <b>Alice</> must nominate a Chancellor. | Vote: President <b>Alice</> + Chancellor <b>Carol</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein.
+[alice status] Vote recorded: Ja
+[bob status] Vote recorded: Ja
+[erin status] Vote recorded: Ja
+[erin status] Vote recorded: Nein
+phase=3 n=5 pres=0 chanc=-1 nom=2 sel=2 hi=-1 arm=false lib=0 fasc=0 tracker=0 left=2 voted=19 yes=3 ready=0 play=31 dead=0 inv=0 power=0 picked=-1 special=-1 veto=0 win=0 draw=17 discard=0 hand= rolesum=3
+board pres=1 chanc=4 sel=0 yes=19 no=19 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=17 discardN=0 tracker=0
+log  |  |  |  |  |  | President <b>Alice</> must nominate a Chancellor. | Vote: President <b>Alice</> + Chancellor <b>Carol</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein.
+[carol status] Vote recorded: Ja
+[dave status] Vote recorded: Nein
+phase=3 n=5 pres=0 chanc=2 nom=2 sel=2 hi=-1 arm=false lib=0 fasc=0 tracker=0 left=0 voted=31 yes=7 ready=0 play=31 dead=0 inv=0 power=0 picked=-1 special=-1 veto=0 win=0 draw=17 discard=0 hand= rolesum=3
+board pres=1 chanc=4 sel=0 yes=7 no=24 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=17 discardN=0 tracker=0
+log  |  |  |  |  | President <b>Alice</> must nominate a Chancellor. | Vote: President <b>Alice</> + Chancellor <b>Carol</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (3/5) Government elected.
+[erin text 2] Vote on President <b>Alice</> + Chancellor <b>Carol</>
+[erin text 6] 
+[erin text 90] You are <color="68f"><b>LIBERAL</></>
+[erin text 5] <color="8f8">Ja - government elected</><br>Tap <b>forward</> (<inputAxis>MoveForward</>) to continue
+[erin text 4] 0/5 ready to continue
+[alice status] Ready
+[bob status] Ready
+[carol status] Ready
+[dave status] Ready
+[erin status] Ready
+phase=4 n=5 pres=0 chanc=2 nom=2 sel=2 hi=-1 arm=false lib=0 fasc=0 tracker=0 left=0 voted=31 yes=7 ready=0 play=31 dead=0 inv=0 power=0 picked=-1 special=-1 veto=0 win=0 draw=14 discard=0 hand=0,1,0 rolesum=3
+board pres=1 chanc=4 sel=1 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=14 discardN=0 tracker=0
+log  |  |  |  |  | President <b>Alice</> must nominate a Chancellor. | Vote: President <b>Alice</> + Chancellor <b>Carol</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (3/5) Government elected.
+[alice text 2] President <b>Alice</> is legislating...
+[alice text 5] <color="f66"><b>No talking!</></><br>Discard one policy (<b>left</>/<b>forward</>/<b>right</> - <inputAxis>MoveLeft</> <inputAxis>MoveForward</>, tap the same again to confirm):<br>  <color="68f"><b>LIBERAL</></>     <color="f66"><b>FASCIST</></>     <color="68f"><b>LIBERAL</></>  
+[carol text 2] Chancellor <b>Carol</> is legislating...
+[carol text 5] <color="f66"><b>No talking!</></><br>Pass one policy to enact (<inputAxis>MoveLeft</>, tap again to confirm):<br>  <color="68f"><b>LIBERAL</></>     <color="68f"><b>LIBERAL</></>   
+phase=2 n=5 pres=1 chanc=-1 nom=-1 sel=3 hi=-1 arm=false lib=1 fasc=0 tracker=0 left=0 voted=31 yes=7 ready=0 play=31 dead=0 inv=0 power=0 picked=-1 special=-1 veto=0 win=0 draw=14 discard=2 hand= rolesum=3
+board pres=2 chanc=8 sel=0 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=14 discardN=2 tracker=0
+log  |  |  | President <b>Alice</> must nominate a Chancellor. | Vote: President <b>Alice</> + Chancellor <b>Carol</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (3/5) Government elected. | Government enacts <color="68f"><b>LIBERAL</></> (1L / 0F) | President <b>Bob</> must nominate a Chancellor.
+[alice status] Vote recorded: Ja
+[bob status] Vote recorded: Ja
+[carol status] Vote recorded: Nein
+[dave status] Vote recorded: Nein
+[erin status] Vote recorded: Nein
+[alice status] Ready
+[bob status] Ready
+[carol status] Ready
+[dave status] Ready
+[erin status] Ready
+phase=2 n=5 pres=2 chanc=-1 nom=-1 sel=3 hi=-1 arm=false lib=1 fasc=0 tracker=1 left=0 voted=31 yes=3 ready=0 play=31 dead=0 inv=0 power=0 picked=-1 special=-1 veto=0 win=0 draw=14 discard=2 hand= rolesum=3
+board pres=4 chanc=8 sel=0 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=14 discardN=2 tracker=1
+log President <b>Alice</> must nominate a Chancellor. | Vote: President <b>Alice</> + Chancellor <b>Carol</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (3/5) Government elected. | Government enacts <color="68f"><b>LIBERAL</></> (1L / 0F) | President <b>Bob</> must nominate a Chancellor. | Vote: President <b>Bob</> + Chancellor <b>Erin</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Nein.</> (2/5) Election fails. | President <b>Carol</> must nominate a Chancellor.
+[alice status] Vote recorded: Nein
+[bob status] Vote recorded: Nein
+[carol status] Vote recorded: Nein
+[dave status] Vote recorded: Nein
+[erin status] Vote recorded: Nein
+[alice status] Ready
+[bob status] Ready
+[carol status] Ready
+[dave status] Ready
+[erin status] Ready
+[alice status] Vote recorded: Nein
+[bob status] Vote recorded: Nein
+[carol status] Vote recorded: Nein
+[dave status] Vote recorded: Nein
+[erin status] Vote recorded: Nein
+phase=3 n=5 pres=3 chanc=-1 nom=4 sel=4 hi=-1 arm=false lib=1 fasc=1 tracker=0 left=0 voted=31 yes=0 ready=0 play=31 dead=0 inv=0 power=0 picked=-1 special=-1 veto=0 win=0 draw=13 discard=2 hand= rolesum=3
+board pres=8 chanc=16 sel=0 yes=0 no=31 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=13 discardN=2 tracker=0
+log <b>Nein.</> (2/5) Election fails. | President <b>Carol</> must nominate a Chancellor. | Vote: President <b>Carol</> + Chancellor <b>Dave</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Nein.</> (0/5) Election fails. | President <b>Dave</> must nominate a Chancellor. | Vote: President <b>Dave</> + Chancellor <b>Erin</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Nein.</> (0/5) Election fails. | <b>CHAOS</> - the populace enacts <color="f66"><b>FASCIST</></>!
+[alice status] Ready
+[bob status] Ready
+[carol status] Ready
+[dave status] Ready
+[erin status] Ready
+phase=2 n=5 pres=4 chanc=-1 nom=-1 sel=0 hi=-1 arm=false lib=1 fasc=1 tracker=0 left=0 voted=31 yes=0 ready=0 play=31 dead=0 inv=0 power=0 picked=-1 special=-1 veto=0 win=0 draw=13 discard=2 hand= rolesum=3
+board pres=16 chanc=1 sel=0 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=13 discardN=2 tracker=0
+log President <b>Carol</> must nominate a Chancellor. | Vote: President <b>Carol</> + Chancellor <b>Dave</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Nein.</> (0/5) Election fails. | President <b>Dave</> must nominate a Chancellor. | Vote: President <b>Dave</> + Chancellor <b>Erin</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Nein.</> (0/5) Election fails. | <b>CHAOS</> - the populace enacts <color="f66"><b>FASCIST</></>! | President <b>Erin</> must nominate a Chancellor.
+[alice status] Vote recorded: Ja
+[bob status] Vote recorded: Ja
+[carol status] Vote recorded: Ja
+[dave status] Vote recorded: Ja
+[erin status] Vote recorded: Ja
+[alice status] Ready
+[bob status] Ready
+[carol status] Ready
+[dave status] Ready
+[erin status] Ready
+phase=2 n=5 pres=0 chanc=-1 nom=-1 sel=1 hi=-1 arm=false lib=1 fasc=2 tracker=0 left=0 voted=31 yes=31 ready=0 play=31 dead=0 inv=0 power=0 picked=-1 special=-1 veto=0 win=0 draw=10 discard=4 hand= rolesum=3
+board pres=1 chanc=2 sel=0 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=10 discardN=4 tracker=0
+log Vote: President <b>Dave</> + Chancellor <b>Erin</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Nein.</> (0/5) Election fails. | <b>CHAOS</> - the populace enacts <color="f66"><b>FASCIST</></>! | President <b>Erin</> must nominate a Chancellor. | Vote: President <b>Erin</> + Chancellor <b>Alice</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (5/5) Government elected. | Government enacts <color="f66"><b>FASCIST</></> (1L / 2F) | President <b>Alice</> must nominate a Chancellor.
+[alice status] Vote recorded: Ja
+[bob status] Vote recorded: Ja
+[carol status] Vote recorded: Ja
+[dave status] Vote recorded: Ja
+[erin status] Vote recorded: Ja
+[alice status] Ready
+[bob status] Ready
+[carol status] Ready
+[dave status] Ready
+[erin status] Ready
+phase=7 n=5 pres=0 chanc=1 nom=1 sel=1 hi=0 arm=false lib=1 fasc=3 tracker=0 left=0 voted=31 yes=31 ready=0 play=31 dead=0 inv=0 power=3 picked=0 special=-1 veto=0 win=0 draw=7 discard=6 hand= rolesum=3
+board pres=1 chanc=2 sel=1 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=7 discardN=6 tracker=0
+log Vote: President <b>Erin</> + Chancellor <b>Alice</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (5/5) Government elected. | Government enacts <color="f66"><b>FASCIST</></> (1L / 2F) | President <b>Alice</> must nominate a Chancellor. | Vote: President <b>Alice</> + Chancellor <b>Bob</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (5/5) Government elected. | Government enacts <color="f66"><b>FASCIST</></> (1L / 3F) | Presidential power: <b>Policy Peek</>
+[alice text 2] President <b>Alice</>: Policy Peek
+[alice text 5] Top of deck (next drawn first):<br><color="f66"><b>FASCIST</></> <color="68f"><b>LIBERAL</></> <color="f66"><b>FASCIST</></><br>Tap <b>forward</> (<inputAxis>MoveForward</>) twice to continue
+phase=2 n=5 pres=1 chanc=-1 nom=-1 sel=2 hi=-1 arm=false lib=1 fasc=3 tracker=0 left=0 voted=31 yes=31 ready=0 play=31 dead=0 inv=0 power=3 picked=-1 special=-1 veto=0 win=0 draw=7 discard=6 hand= rolesum=3
+board pres=2 chanc=4 sel=0 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=7 discardN=6 tracker=0
+log <b>Ja!</> (5/5) Government elected. | Government enacts <color="f66"><b>FASCIST</></> (1L / 2F) | President <b>Alice</> must nominate a Chancellor. | Vote: President <b>Alice</> + Chancellor <b>Bob</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (5/5) Government elected. | Government enacts <color="f66"><b>FASCIST</></> (1L / 3F) | Presidential power: <b>Policy Peek</> | President <b>Bob</> must nominate a Chancellor.
+[alice status] Vote recorded: Ja
+[bob status] Vote recorded: Ja
+[carol status] Vote recorded: Ja
+[dave status] Vote recorded: Ja
+[erin status] Vote recorded: Ja
+[alice status] Ready
+[bob status] Ready
+[carol status] Ready
+[dave status] Ready
+[erin status] Ready
+phase=7 n=5 pres=1 chanc=2 nom=2 sel=2 hi=0 arm=false lib=1 fasc=4 tracker=0 left=0 voted=31 yes=31 ready=0 play=31 dead=0 inv=0 power=4 picked=-1 special=-1 veto=0 win=0 draw=4 discard=8 hand= rolesum=3
+board pres=2 chanc=4 sel=0 yes=0 no=0 ready=0 aim=4 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=4 discardN=8 tracker=0
+log Government enacts <color="f66"><b>FASCIST</></> (1L / 3F) | Presidential power: <b>Policy Peek</> | President <b>Bob</> must nominate a Chancellor. | Vote: President <b>Bob</> + Chancellor <b>Carol</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (5/5) Government elected. | Chancellor <b>Carol</> is confirmed NOT Hitler. | Government enacts <color="f66"><b>FASCIST</></> (1L / 4F) | Presidential power: <b>Execution</>
+phase=7 n=5 pres=1 chanc=2 nom=2 sel=4 hi=0 arm=false lib=1 fasc=4 tracker=0 left=0 voted=31 yes=31 ready=0 play=31 dead=0 inv=0 power=4 picked=-1 special=-1 veto=0 win=0 draw=4 discard=8 hand= rolesum=3
+board pres=2 chanc=4 sel=0 yes=0 no=0 ready=0 aim=16 hitler=0 libs=0 fascs=0 dead=0 play=31 drawN=4 discardN=8 tracker=0
+log Government enacts <color="f66"><b>FASCIST</></> (1L / 3F) | Presidential power: <b>Policy Peek</> | President <b>Bob</> must nominate a Chancellor. | Vote: President <b>Bob</> + Chancellor <b>Carol</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (5/5) Government elected. | Chancellor <b>Carol</> is confirmed NOT Hitler. | Government enacts <color="f66"><b>FASCIST</></> (1L / 4F) | Presidential power: <b>Execution</>
+phase=2 n=5 pres=2 chanc=-1 nom=-1 sel=3 hi=-1 arm=false lib=1 fasc=4 tracker=0 left=0 voted=31 yes=31 ready=0 play=31 dead=16 inv=0 power=4 picked=-1 special=-1 veto=0 win=0 draw=4 discard=8 hand= rolesum=3
+board pres=4 chanc=8 sel=0 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=16 play=31 drawN=4 discardN=8 tracker=0
+log President <b>Bob</> must nominate a Chancellor. | Vote: President <b>Bob</> + Chancellor <b>Carol</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (5/5) Government elected. | Chancellor <b>Carol</> is confirmed NOT Hitler. | Government enacts <color="f66"><b>FASCIST</></> (1L / 4F) | Presidential power: <b>Execution</> | President <b>Bob</> formally executes <b>Erin</>. | President <b>Carol</> must nominate a Chancellor.
+[alice status] Vote recorded: Ja
+[bob status] Vote recorded: Ja
+[carol status] Vote recorded: Ja
+[dave status] Vote recorded: Nein
+phase=3 n=5 pres=2 chanc=0 nom=0 sel=0 hi=-1 arm=false lib=1 fasc=4 tracker=0 left=0 voted=15 yes=7 ready=0 play=31 dead=16 inv=0 power=4 picked=-1 special=-1 veto=0 win=0 draw=17 discard=8 hand= rolesum=3
+board pres=4 chanc=1 sel=0 yes=7 no=8 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=16 play=31 drawN=17 discardN=8 tracker=0
+log Chancellor <b>Carol</> is confirmed NOT Hitler. | Government enacts <color="f66"><b>FASCIST</></> (1L / 4F) | Presidential power: <b>Execution</> | President <b>Bob</> formally executes <b>Erin</>. | President <b>Carol</> must nominate a Chancellor. | Vote: President <b>Carol</> + Chancellor <b>Alice</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (3/4) Government elected. | Chancellor <b>Alice</> is confirmed NOT Hitler.
+[alice status] Ready
+[bob status] Ready
+[carol status] Ready
+[dave status] Ready
+phase=7 n=5 pres=2 chanc=0 nom=0 sel=3 hi=0 arm=false lib=1 fasc=5 tracker=0 left=0 voted=15 yes=7 ready=0 play=31 dead=16 inv=0 power=4 picked=-1 special=-1 veto=0 win=0 draw=14 discard=10 hand= rolesum=3
+board pres=4 chanc=1 sel=0 yes=0 no=0 ready=0 aim=8 hitler=0 libs=0 fascs=0 dead=16 play=31 drawN=14 discardN=10 tracker=0
+log Presidential power: <b>Execution</> | President <b>Bob</> formally executes <b>Erin</>. | President <b>Carol</> must nominate a Chancellor. | Vote: President <b>Carol</> + Chancellor <b>Alice</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (3/4) Government elected. | Chancellor <b>Alice</> is confirmed NOT Hitler. | Government enacts <color="f66"><b>FASCIST</></> (1L / 5F) | Presidential power: <b>Execution</>
+phase=2 n=5 pres=3 chanc=-1 nom=-1 sel=2 hi=-1 arm=false lib=1 fasc=5 tracker=0 left=0 voted=15 yes=7 ready=0 play=31 dead=18 inv=0 power=4 picked=-1 special=-1 veto=0 win=0 draw=14 discard=10 hand= rolesum=3
+board pres=8 chanc=4 sel=0 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=18 play=31 drawN=14 discardN=10 tracker=0
+log President <b>Carol</> must nominate a Chancellor. | Vote: President <b>Carol</> + Chancellor <b>Alice</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (3/4) Government elected. | Chancellor <b>Alice</> is confirmed NOT Hitler. | Government enacts <color="f66"><b>FASCIST</></> (1L / 5F) | Presidential power: <b>Execution</> | President <b>Carol</> formally executes <b>Bob</>. | President <b>Dave</> must nominate a Chancellor.
+[alice status] Vote recorded: Ja
+[carol status] Vote recorded: Ja
+[dave status] Vote recorded: Ja
+[alice status] Ready
+[carol status] Ready
+[dave status] Ready
+[dave text 2] Chancellor proposes a <b>VETO</> - President decides
+[dave text 5] <color="f66"><b>No talking!</></><br>Chancellor wishes to veto (<inputAxis>MoveLeft</>). <b>left</>=agree <b>right</>=refuse (tap again to confirm)<br>AGREE / REFUSE
+phase=6 n=5 pres=3 chanc=2 nom=2 sel=2 hi=-1 arm=false lib=1 fasc=5 tracker=0 left=0 voted=13 yes=13 ready=0 play=31 dead=18 inv=0 power=4 picked=-1 special=-1 veto=0 win=0 draw=11 discard=11 hand=1,1 rolesum=3
+board pres=8 chanc=4 sel=8 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=18 play=31 drawN=11 discardN=11 tracker=0
+log Government enacts <color="f66"><b>FASCIST</></> (1L / 5F) | Presidential power: <b>Execution</> | President <b>Carol</> formally executes <b>Bob</>. | President <b>Dave</> must nominate a Chancellor. | Vote: President <b>Dave</> + Chancellor <b>Carol</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (3/3) Government elected. | Chancellor <b>Carol</> is confirmed NOT Hitler. | Chancellor <b>Carol</> wishes to veto this agenda.
+phase=2 n=5 pres=0 chanc=-1 nom=-1 sel=3 hi=-1 arm=false lib=1 fasc=5 tracker=1 left=0 voted=13 yes=13 ready=0 play=31 dead=18 inv=0 power=4 picked=-1 special=-1 veto=0 win=0 draw=11 discard=13 hand= rolesum=3
+board pres=1 chanc=8 sel=0 yes=0 no=0 ready=0 aim=0 hitler=0 libs=0 fascs=0 dead=18 play=31 drawN=11 discardN=13 tracker=1
+log President <b>Carol</> formally executes <b>Bob</>. | President <b>Dave</> must nominate a Chancellor. | Vote: President <b>Dave</> + Chancellor <b>Carol</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (3/3) Government elected. | Chancellor <b>Carol</> is confirmed NOT Hitler. | Chancellor <b>Carol</> wishes to veto this agenda. | President <b>Dave</> agrees to the veto. Both policies discarded. | President <b>Alice</> must nominate a Chancellor.
+[alice status] Vote recorded: Ja
+[carol status] Vote recorded: Ja
+[dave status] Vote recorded: Ja
+phase=8 n=5 pres=0 chanc=3 nom=3 sel=3 hi=-1 arm=false lib=1 fasc=5 tracker=1 left=0 voted=13 yes=13 ready=0 play=31 dead=18 inv=0 power=4 picked=-1 special=-1 veto=0 win=2 draw=11 discard=13 hand= rolesum=3
+board pres=0 chanc=0 sel=0 yes=13 no=0 ready=0 aim=0 hitler=8 libs=19 fascs=4 dead=18 play=31 drawN=11 discardN=13 tracker=1
+log Chancellor <b>Carol</> wishes to veto this agenda. | President <b>Dave</> agrees to the veto. Both policies discarded. | President <b>Alice</> must nominate a Chancellor. | Vote: President <b>Alice</> + Chancellor <b>Dave</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein. | <b>Ja!</> (3/3) Government elected. | Chancellor <b>Dave</> is <b>HITLER</>. | <color="f66"><b>FASCISTS WIN</></> | Roles: Alice: <color="68f"><b>LIBERAL</></>  Bob: <color="68f"><b>LIBERAL</></> (dead)  Carol: <color="f66"><b>FASCIST</></>  Dave: <color="f00"><b>HITLER</></>  Erin: <color="68f"><b>LIBERAL</></> (dead)  
+[carol text 2] <color="f66"><b>FASCISTS WIN</></>
+[carol text 5] You are <color="f66"><b>NOT READY</></> (0/5)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready

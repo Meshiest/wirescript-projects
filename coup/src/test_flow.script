@@ -1,0 +1,123 @@
+0 player alice name Alice
+0 player bob name Bob
+0 player carol name Carol
+0 player dave name Dave
+2 sit alice s0
+3 sit bob s1
+4 sit carol s2
+5 sit dave s3
+20 input alice Forward 1
+22 input alice Forward 0
+# alice W
+28 input bob Forward 1
+30 input bob Forward 0
+# bob W
+36 input carol Forward 1
+38 input carol Forward 0
+# carol W
+44 input dave Forward 1
+46 input dave Forward 0
+# dave W
+72 input alice Forward 1
+74 input alice Forward 0
+76 input alice Forward 1
+78 input alice Forward 0
+# alice WW
+84 input bob Right 1
+86 input bob Right 0
+88 input bob Forward 1
+90 input bob Forward 0
+92 input bob Forward 1
+94 input bob Forward 0
+# bob DWW
+100 input dave Forward -1
+102 input dave Forward 0
+104 input dave Forward -1
+106 input dave Forward 0
+# dave SS
+112 input bob Forward 1
+114 input bob Forward 0
+116 input bob Forward 1
+118 input bob Forward 0
+# bob WW
+124 input dave Right 1
+126 input dave Right 0
+128 input dave Right 1
+130 input dave Right 0
+132 input dave Forward 1
+134 input dave Forward 0
+136 input dave Forward 1
+138 input dave Forward 0
+# dave DDWW
+144 input alice Up 1
+146 input alice Up 0
+148 input alice Up 1
+150 input alice Up 0
+# alice JJ
+166 input alice Right 1
+168 input alice Right 0
+170 input alice Forward 1
+172 input alice Forward 0
+174 input alice Forward 1
+176 input alice Forward 0
+# alice DWW
+192 input alice Forward 1
+194 input alice Forward 0
+196 input alice Forward 1
+198 input alice Forward 0
+# alice WW
+204 input bob Forward 1
+206 input bob Forward 0
+208 input bob Forward 1
+210 input bob Forward 0
+# bob WW
+216 input carol Forward 1
+218 input carol Forward 0
+220 input carol Forward 1
+222 input carol Forward 0
+# carol WW
+228 input dave Right 1
+230 input dave Right 0
+232 input dave Right 1
+234 input dave Right 0
+236 input dave Forward 1
+238 input dave Forward 0
+240 input dave Forward 1
+242 input dave Forward 0
+# dave DDWW
+248 input alice Forward 1
+250 input alice Forward 0
+252 input alice Forward 1
+254 input alice Forward 0
+# alice WW
+260 input bob Forward 1
+262 input bob Forward 0
+264 input bob Forward 1
+266 input bob Forward 0
+# bob WW
+272 input carol Forward 1
+274 input carol Forward 0
+276 input carol Forward 1
+278 input carol Forward 0
+# carol WW
+284 input dave Right 1
+286 input dave Right 0
+288 input dave Right 1
+290 input dave Right 0
+292 input dave Forward 1
+294 input dave Forward 0
+296 input dave Forward 1
+298 input dave Forward 0
+# dave DDWW
+304 input dave Right 1
+306 input dave Right 0
+308 input dave Forward 1
+310 input dave Forward 0
+312 input dave Forward 1
+314 input dave Forward 0
+# dave DWW
+330 input bob Forward 1
+332 input bob Forward 0
+334 input bob Forward 1
+336 input bob Forward 0
+# bob WW

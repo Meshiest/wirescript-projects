@@ -29,7 +29,8 @@ players**.
 | `powers.ws` | Presidential powers + role/policy constants |
 | `outcome.ws` | Win-condition logic |
 | `display.ws` | HUD and board text |
-| `test_*.ws` | Unit tests (real `.ws` programs that assert against known outputs) |
+| `test_*.ws` | Tests: self-checks that also run in game, `@test`s, and whole games driven by a `.script` (`wirescript test <dir>` runs them in the simulator) |
+| `flow_harness.ws` | Stands in for the seats so `test_flow*.ws` can play whole games |
 
 ## Building
 

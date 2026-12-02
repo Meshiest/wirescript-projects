@@ -1,3 +1,4 @@
+@fold
 // Secret Hitler - main orchestrator. Board contract + phase machine.
 // Spec: docs/superpowers/specs/2026-07-17-secret-hitler-circuit-design.md
 // The seat IS the player: all state is seat-indexed; the current occupant of
@@ -168,9 +169,11 @@ var logText: string = ""
 
 // ---- Seat identity cache ----
 // Refresh one seat's occupant from its character port (called on enter/leave).
-mod cacheSeat(i: int, ch: character) {
+fn cacheSeat(i: int, ch: character) {
   let uid = ch.GetUserId()
-  if players.length() < 10 { players.resize(10, ch) } // one-time grow to 10; ch is a placeholder (empty seats' slot is never read — reads are keyed to the acting seat)
+  // One-time grow to 10; ch is a placeholder (an empty seat's slot is never
+  // read, since reads are keyed to the acting seat).
+  if players.length() < 10 { players.resize(10, ch) }
   ids[i] = uid
   players[i] = ch
   names[i] = if uid != "" then sanitizeName(ch.GetDisplayName()) else ""
@@ -225,7 +228,7 @@ let LOG_LINES = 8
 // which showed the previous game's log). logLine keeps the length pinned.
 var activityLog: string[] = ["", "", "", "", "", "", "", ""]
 
-mod logLine(s: string) {
+fn logLine(s: string) {
   activityLog.push(s)
   if activityLog.length() > LOG_LINES {
     activityLog.remove(0)
@@ -239,7 +242,7 @@ mod appendLogAt(i: int, n: int, s: *string) {
 }
 
 // Accumulate one seat's role into the reveal bit flags (GAMEOVER only).
-// Callers must zero vIsHitler/vIsLiberal/vIsFascist before the 10-seat pass.
+// Callers must zero vIsHitler/vIsLiberal/vIsFascist before the seat loop.
 mod revealRolesAt(i: int) {
   if (playingMask & (1 << i)) {
     if seatRole[i] == R_HITLER { vIsHitler = vIsHitler | (1 << i) }
@@ -264,21 +267,21 @@ chip refreshBoard() {
   // The seat the president is aiming at during an execute/investigate pick.
   vIsAim = (if phase == PH_EXEC && execPicked < 0 && selTarget >= 0
       && (execPower == PW_EXECUTE || execPower == PW_INVESTIGATE)
-    then 1 << selTarget else 0)
+      then 1 << selTarget else 0)
   // A special election picks the NEXT president, so the president token itself
   // moves to the highlighted candidate rather than lighting the aim marker.
   let presSpecial = phase == PH_EXEC && execPower == PW_SPECIAL && execPicked < 0 && selTarget >= 0
   let inGov = phase >= PH_LEG_PRES && phase <= PH_EXEC
   vIsPres = (if presSpecial then 1 << selTarget
-    else if presidentSeat >= 0 && phase >= PH_NOMINATE && phase < PH_GAMEOVER then 1 << presidentSeat
-    else 0)
+      else if presidentSeat >= 0 && phase >= PH_NOMINATE && phase < PH_GAMEOVER then 1 << presidentSeat
+      else 0)
   // Chancellor placard: the CANDIDATE during nomination/vote (nomineeSeat once
   // picked, else the president's live A/D highlight), the elected chancellor
   // once the government is seated.
   let chancCand = if nomineeSeat >= 0 then nomineeSeat else selTarget
   vIsChanc = (if (phase == PH_NOMINATE || phase == PH_VOTE) && chancCand >= 0 then 1 << chancCand
-    else if chancellorSeat >= 0 && inGov then 1 << chancellorSeat
-    else 0)
+      else if chancellorSeat >= 0 && inGov then 1 << chancellorSeat
+      else 0)
   // Policy Peek lights the president too: they're looking at the top 3 policies,
   // same visual as the LEG_PRES draw.
   let presPeeking = phase == PH_EXEC && execPower == PW_PEEK
@@ -301,9 +304,9 @@ chip refreshBoard() {
     vVoteNo = 0
   }
   if phase == PH_GAMEOVER {
-    @label("Reveal roles") chip {
-      revealRolesAt(0) revealRolesAt(1) revealRolesAt(2) revealRolesAt(3) revealRolesAt(4)
-      revealRolesAt(5) revealRolesAt(6) revealRolesAt(7) revealRolesAt(8) revealRolesAt(9)
+    @label("Reveal roles")
+    for i in 0..10 {
+      revealRolesAt(i)
     }
   } else {
     vIsHitler = 0
@@ -344,28 +347,18 @@ mod resetState() {
 }
 
 // ---- Game start ----
-// Lock a seat into the game if its cache shows a live occupant. Returns 1 if so.
-mod captureSeatAt(i: int) -> int {
+// Lock a seat into the game if its cache shows a live occupant.
+mod captureSeatAt(i: int) {
   if ids[i] != "" {
     playingMask = playingMask | (1 << i)
-    return 1
+  } else {
+    playingMask = playingMask & ~(1 << i)
   }
-  playingMask = playingMask & ~(1 << i)
-  return 0
 }
 
 // ---- Role deal + night phase ----
 // (Declaration order below follows WS021 declare-before-use: helper mods
-// must precede the mods that call them, so the raw call chain
-// dealRoles->assignRoleAt / fascistNames->fascNameAt / buildIntel->buildIntelAt
-// is reordered callee-first below.)
-
-mod assignRoleAt(i: int, k: *int) {
-  if (playingMask & (1 << i)) {
-    seatRole[i] = dealt[k]
-    k = k + 1
-  }
-}
+// precede the mods that call them.)
 
 // Compose the role list for n players (1 Hitler + fascists + liberals), shuffle,
 // then assign to playing seats in ascending order.
@@ -382,30 +375,29 @@ chip dealRoles() {
   dealt.append(ls)
   dealt.shuffle()
   var k: int = 0
-  assignRoleAt(0, k) assignRoleAt(1, k) assignRoleAt(2, k) assignRoleAt(3, k) assignRoleAt(4, k)
-  assignRoleAt(5, k) assignRoleAt(6, k) assignRoleAt(7, k) assignRoleAt(8, k) assignRoleAt(9, k)
-}
-
-mod fascNameAt(i: int, includeHitler: bool, s: *string) {
-  if (playingMask & (1 << i)) {
-    if seatRole[i] == R_FASC {
-      if s != "" { s = s .. ", " }
-      s = s .. "<b>${seatName(i)}</>"
-    }
-    if includeHitler && seatRole[i] == R_HITLER {
-      if s != "" { s = s .. ", " }
-      s = s .. '<color="ff0"><b>${seatName(i)}</></> (Hitler)'
+  for i in 0..10 {
+    if (playingMask & (1 << i)) {
+      seatRole[i] = dealt[k]
+      k = k + 1
     }
   }
 }
 
 // Names of all fascists (optionally including Hitler), for intel lines.
-mod fascistNames(includeHitler: bool) -> string {
+fn fascistNames(includeHitler: bool) -> string {
   var s: string = ""
-  fascNameAt(0, includeHitler, s) fascNameAt(1, includeHitler, s) fascNameAt(2, includeHitler, s)
-  fascNameAt(3, includeHitler, s) fascNameAt(4, includeHitler, s) fascNameAt(5, includeHitler, s)
-  fascNameAt(6, includeHitler, s) fascNameAt(7, includeHitler, s) fascNameAt(8, includeHitler, s)
-  fascNameAt(9, includeHitler, s)
+  for i in 0..10 {
+    if (playingMask & (1 << i)) {
+      if seatRole[i] == R_FASC {
+        if s != "" { s = s .. ", " }
+        s = s .. "<b>${seatName(i)}</>"
+      }
+      if includeHitler && seatRole[i] == R_HITLER {
+        if s != "" { s = s .. ", " }
+        s = s .. '<color="ff0"><b>${seatName(i)}</></> (Hitler)'
+      }
+    }
+  }
   return s
 }
 
@@ -419,22 +411,18 @@ mod setIntelAt(i: int, libIntel: string, fascIntel: string, hitlerIntel: string)
 
 // Per-seat private role card + intel. 5-6p: fascist and Hitler know each other.
 // 7-10p: fascists know each other + Hitler; Hitler knows nobody.
-// The three role variants are built ONCE and dealt by select - the old shape
-// called fascistNames (10 seatName chains) inside a per-seat mod, inlining it
-// up to 20x.
+// The three role variants are built once and dealt by select.
 chip buildIntel() {
   let team = fascistNames(true) // fascists: teammates + marked Hitler
   let lone = fascistNames(false) // Hitler at 5-6p: the lone fascist
   let libIntel = "You are ${roleText(R_LIB)}"
   let fascIntel = "You are ${roleText(R_FASC)}<br>Team: " .. team
   let hitlerIntel = if vPlayerCount <= 6
-  then "You are ${roleText(R_HITLER)}<br>Your fascist: " .. lone
+    then "You are ${roleText(R_HITLER)}<br>Your fascist: " .. lone
     else "You are ${roleText(R_HITLER)}"
-  setIntelAt(0, libIntel, fascIntel, hitlerIntel) setIntelAt(1, libIntel, fascIntel, hitlerIntel)
-  setIntelAt(2, libIntel, fascIntel, hitlerIntel) setIntelAt(3, libIntel, fascIntel, hitlerIntel)
-  setIntelAt(4, libIntel, fascIntel, hitlerIntel) setIntelAt(5, libIntel, fascIntel, hitlerIntel)
-  setIntelAt(6, libIntel, fascIntel, hitlerIntel) setIntelAt(7, libIntel, fascIntel, hitlerIntel)
-  setIntelAt(8, libIntel, fascIntel, hitlerIntel) setIntelAt(9, libIntel, fascIntel, hitlerIntel)
+  for i in 0..10 {
+    setIntelAt(i, libIntel, fascIntel, hitlerIntel)
+  }
 }
 
 chip beginNight() {
@@ -448,12 +436,12 @@ chip beginNight() {
 // Capture the live roster and deal in. Called by maybeStart once the lobby has
 // 5-10 all-ready seats. The count is checked from the cache BEFORE resetState,
 // so an out-of-range attempt never wipes everyone's ready flags.
-@label("Game Start") chip startGame() {
-  let n = seatedNow
+@label("Game Start") chip startGame(n: int) {
   if n < 5 || n > 10 { return }
   resetState()
-  captureSeatAt(0) captureSeatAt(1) captureSeatAt(2) captureSeatAt(3) captureSeatAt(4)
-  captureSeatAt(5) captureSeatAt(6) captureSeatAt(7) captureSeatAt(8) captureSeatAt(9)
+  for i in 0..10 {
+    captureSeatAt(i)
+  }
   vPlayerCount = n
   deckInit(drawPile, discardPile)
   boardDirty = true
@@ -467,10 +455,10 @@ chip beginNight() {
 
 // Auto-start when 5-10 seated AND every seated player is ready. Works from the
 // LOBBY and from a finished game's reveal (GAMEOVER) - a rematch.
-mod maybeStart() {
+mod maybeStart(seated: int) {
   if phase != PH_LOBBY && phase != PH_GAMEOVER { return }
-  if seatedNow >= 5 && seatedNow <= 10 && BitCount(readyMask) == seatedNow {
-    startGame()
+  if seated >= 5 && seated <= 10 && BitCount(readyMask) == seated {
+    startGame(seated)
   }
 }
 
@@ -483,15 +471,14 @@ mod toggleReady(i: int) {
 }
 
 // LOBBY private prompt for the seat's occupant.
-mod lobbyPrompt(i: int) -> string {
-  let seated = seatedNow
+mod lobbyPrompt(i: int, seated: int) -> string {
   let ready = BitCount(readyMask)
   let need = if seated < 5 then " - need ${5 - seated} more seated"
     else if seated > 10 then " - too many (max 10)"
     else " - starts when all ready"
   return if (readyMask & (1 << i))
-  then 'You are <color="8f8"><b>READY</></> (${ready}/${seated})<br>Tap <b>W</> to unready${need}'
-    else 'You are <color="f66"><b>NOT READY</></> (${ready}/${seated})<br>Tap <b>W</> to ready up${need}'
+    then 'You are <color="8f8"><b>READY</></> (${ready}/${seated})<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to unready${need}'
+    else 'You are <color="f66"><b>NOT READY</></> (${ready}/${seated})<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up${need}'
 }
 
 // ---- Service loop: one seat per tick (occupancy watch + HUD re-emit) ----
@@ -500,8 +487,8 @@ var roleIntel: string[] = ["", "", "", "", "", "", "", "", "", ""] // per-seat p
 buffer tick: int = tick + (seatedNow > 0)
 // Public phase banner (same text for everyone; private bits go via promptFor).
 mod phaseBanner() -> string {
-  return if phase == PH_LOBBY then '<size="42"><font="Gotfridus">SECRET HITLER</></><br>Sit down and tap <b>W</> to ready up (5-10 players)'
-    else if phase == PH_NIGHT then "<b>NIGHT PHASE</> - check your role, tap <b>W</> to continue (${vPlayerCount - BitCount(readyMask)} left)"
+  return if phase == PH_LOBBY then '<size="42"><font="Gotfridus">SECRET HITLER</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (5-10 players)'
+    else if phase == PH_NIGHT then "<b>NIGHT PHASE</> - check your role, tap <b>forward</> (<inputAxis>MoveForward</>) to continue (${vPlayerCount - BitCount(readyMask)} left)"
     else if phase == PH_NOMINATE then "President <b>${seatName(presidentSeat)}</> is nominating a Chancellor"
     else if phase == PH_VOTE then "Vote on President <b>${seatName(presidentSeat)}</> + Chancellor <b>${seatName(nomineeSeat)}</>"
     else if phase == PH_LEG_PRES then "President <b>${seatName(presidentSeat)}</> is legislating..."
@@ -523,38 +510,40 @@ mod promptFor(i: int) -> string {
   let govHere = i == presidentSeat || i == chancellorSeat
   let noTalk = if inLeg && govHere then '<color="f66"><b>No talking!</></><br>' else ""
   if phase == PH_NIGHT {
-    return if (readyMask & (1 << i)) then "Waiting for others..." else "Tap <b>W</> to acknowledge your role"
+    return if (readyMask & (1 << i)) then "Waiting for others..." else "Tap <b>forward</> (<inputAxis>MoveForward</>) to acknowledge your role"
   }
   if phase == PH_NOMINATE && i == presidentSeat {
-    return if wArm then "Nominate <b>${seatName(selTarget)}</>?<br>Press <b>W</> again to confirm (or <b>A/D</> to change)"
-      else "Nominate a Chancellor: <b>A/D</> cycle, <b>W</> twice to confirm<br>-> <b>${seatName(selTarget)}</>"
+    return if wArm then "Nominate <b>${seatName(selTarget)}</>?<br>Press <b>forward</> (<inputAxis>MoveForward</>) again to confirm (or <inputAxis>MoveLeft</> to change)"
+      else "Nominate a Chancellor: <inputAxis>MoveLeft</> cycle, <b>forward</> (<inputAxis>MoveForward</>) twice to confirm<br>-> <b>${seatName(selTarget)}</>"
   }
   if phase == PH_VOTE {
     if votesLeft > 0 {
-      return if (votedMask & (1 << i)) == 0 then 'Vote: tap <b>A</> = <color="8f8">Ja</> / <b>D</> = <color="f88">Nein</>'
-        else "Vote recorded (${votesLeft} outstanding) - tap A/D to change it"
+      return if (votedMask & (1 << i)) == 0 then 'Vote (<inputAxis>MoveLeft</>): tap <b>left</> = <color="8f8">Ja</> / <b>right</> = <color="f88">Nein</>'
+        else "Vote recorded (${votesLeft} outstanding) - tap <inputAxis>MoveLeft</> to change it"
     }
     let outcome = if votePassed then '<color="8f8">Ja - government elected</>' else '<color="f88">Nein - election fails</>'
     return if (readyMask & (1 << i)) then "${outcome}<br>Waiting for others..."
-      else "${outcome}<br>Tap <b>W</> to continue"
+      else "${outcome}<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to continue"
   }
   if phase == PH_LEG_PRES && i == presidentSeat {
-    return noTalk .. "Discard one policy (<b>A/W/D</>, tap the same again to confirm):<br>"
+    return noTalk .. "Discard one policy (<b>left</>/<b>forward</>/<b>right</> - <inputAxis>MoveLeft</> <inputAxis>MoveForward</>, tap the same again to confirm):<br>"
       .. cardFanText(hand, 3, selHi)
   }
   if phase == PH_LEG_CHANC && i == chancellorSeat {
-    let veto = if fascEnacted >= VETO_AT && vetoBlocked == 0 then "<br><b>W</> = propose VETO" else ""
-    return noTalk .. "Pass one policy to enact (<b>A/D</>, tap again to confirm):<br>"
+    let veto = if fascEnacted >= VETO_AT && vetoBlocked == 0 then "<br><b>forward</> (<inputAxis>MoveForward</>) = propose VETO" else ""
+    return noTalk .. "Pass one policy to enact (<inputAxis>MoveLeft</>, tap again to confirm):<br>"
       .. cardFanText(hand, 2, selHi)
       .. veto
   }
   if phase == PH_VETO && i == presidentSeat {
     let hi = if selHi == 0 then "[ AGREE ]  REFUSE" else if selHi == 1 then "AGREE  [ REFUSE ]" else "AGREE / REFUSE"
-    return noTalk .. "Chancellor wishes to veto. <b>A</>=agree <b>D</>=refuse (tap again to confirm)<br>"
+    return noTalk
+      .. "Chancellor wishes to veto (<inputAxis>MoveLeft</>). <b>left</>=agree <b>right</>=refuse (tap again to confirm)<br>"
       .. hi
   }
   if phase == PH_EXEC && i == presidentSeat {
-    let contW = if wArm then "Press <b>W</> again to continue" else "Tap <b>W</> twice to continue"
+    let contW = if wArm then "Press <b>forward</> (<inputAxis>MoveForward</>) again to continue"
+      else "Tap <b>forward</> (<inputAxis>MoveForward</>) twice to continue"
     if execPicked >= 0 && execPower == PW_INVESTIGATE {
       let party = if seatRole[execPicked] == R_LIB then '<color="68f">LIBERAL</>' else '<color="f66">FASCIST</>'
       return "<b>${seatName(execPicked)}</> is party: ${party}<br>${contW} (you may lie)"
@@ -563,8 +552,8 @@ mod promptFor(i: int) -> string {
       let n = drawPile.length()
       return "Top of deck (next drawn first):<br>${policyText(drawPile[n - 1])} ${policyText(drawPile[n - 2])} ${policyText(drawPile[n - 3])}<br>${contW}"
     }
-    return if wArm then "${powerName(execPower)} <b>${seatName(selTarget)}</>?<br>Press <b>W</> again to confirm (or <b>A/D</> to change)"
-      else "${powerName(execPower)}: <b>A/D</> cycle, <b>W</> twice to confirm<br>-> <b>${seatName(selTarget)}</>"
+    return if wArm then "${powerName(execPower)} <b>${seatName(selTarget)}</>?<br>Press <b>forward</> (<inputAxis>MoveForward</>) again to confirm (or <inputAxis>MoveLeft</> to change)"
+      else "${powerName(execPower)}: <inputAxis>MoveLeft</> cycle, <b>forward</> (<inputAxis>MoveForward</>) twice to confirm<br>-> <b>${seatName(selTarget)}</>"
   }
   // The waiting government member (e.g. chancellor while the president acts)
   // still gets the no-talk reminder.
@@ -587,23 +576,23 @@ mod seatCharAt(i: int) -> character {
 }
 
 // Full HUD redraw for one seat, targeting its occupant character.
-mod drawSeatHud(i: int, ch: character) {
+mod drawSeatHud(i: int, ch: character, seated: int) {
   hudBanner(ch, phaseBanner())
   hudActivity(ch, logText) // rolling event feed, every seat occupant
   if phase == PH_LOBBY {
-    hudPrompt(ch, lobbyPrompt(i))
+    hudPrompt(ch, lobbyPrompt(i, seated))
     return
   }
   // GAMEOVER: reveal stays up; players ready up for a rematch (lobbyPrompt).
   if phase == PH_GAMEOVER {
     if (playingMask & (1 << i)) { hudRole(ch, roleIntel[i]) }
-    hudPrompt(ch, lobbyPrompt(i))
+    hudPrompt(ch, lobbyPrompt(i, seated))
     return
   }
   // Stuck live game (one player left): offer the reset.
-  if seatedNow <= 1 {
+  if seated <= 1 {
     if (playingMask & (1 << i)) { hudRole(ch, roleIntel[i]) }
-    hudPrompt(ch, "You are the last player - tap <b>W</> to reset.")
+    hudPrompt(ch, "You are the last player - tap <b>forward</> (<inputAxis>MoveForward</>) to reset.")
     return
   }
   if (playingMask & (1 << i)) {
@@ -612,7 +601,7 @@ mod drawSeatHud(i: int, ch: character) {
   }
   if phase == PH_VOTE {
     hudTally(ch, if votesLeft > 0 then "${aliveCount - votesLeft}/${aliveCount} votes in"
-      else "${BitCount(readyMask)}/${aliveCount} ready to continue")
+        else "${BitCount(readyMask)}/${aliveCount} ready to continue")
   }
 }
 
@@ -624,7 +613,7 @@ chip serviceSeat(i: int) {
   let ch = seatCharAt(i)
   let uid = ch.GetUserId()
   if uid != ids[i] { cacheSeat(i, ch) }
-  if (hereMask & (1 << i)) { drawSeatHud(i, ch) } // pure occupancy - never draws an empty seat
+  if (hereMask & (1 << i)) { drawSeatHud(i, ch, seatedNow) } // pure occupancy - never draws an empty seat
 }
 
 // (Seat servicing happens at the end of the single `on tick` below, after
@@ -663,7 +652,7 @@ mod beginVote() {
   votesLeft = aliveCount
   phase = PH_VOTE
   boardDirty = true
-  logLine("Vote: President <b>${seatName(presidentSeat)}</> + Chancellor <b>${seatName(nomineeSeat)}</>. Tap A = Ja, D = Nein.")
+  logLine("Vote: President <b>${seatName(presidentSeat)}</> + Chancellor <b>${seatName(nomineeSeat)}</>. Tap <inputAxis>MoveLeft</>: left = Ja, right = Nein.")
 }
 
 mod nominateConfirm() {
@@ -674,8 +663,9 @@ mod nominateConfirm() {
 // Random first president: shuffle the playing-seat list, take the first.
 mod pickFirstPresident() {
   scratchSeats.clear()
-  pushPlayingAt(0) pushPlayingAt(1) pushPlayingAt(2) pushPlayingAt(3) pushPlayingAt(4)
-  pushPlayingAt(5) pushPlayingAt(6) pushPlayingAt(7) pushPlayingAt(8) pushPlayingAt(9)
+  for i in 0..10 {
+    pushPlayingAt(i)
+  }
   scratchSeats.shuffle()
   rotationSeat = scratchSeats[0]
   presidentSeat = rotationSeat
@@ -721,17 +711,15 @@ mod legPresPick(idx: int) {
   boardDirty = true
 }
 
-mod revealNameAt(i: int, s: *string) {
-  if (playingMask & (1 << i)) {
-    let dead = if (deadMask & (1 << i)) then " (dead)" else ""
-    s = s .. "${seatName(i)}: ${roleText(seatRole[i])}${dead}  "
-  }
-}
-
-mod rosterReveal() -> string {
+// Every playing seat's name and role, for the game-over log.
+fn rosterReveal() -> string {
   var s: string = ""
-  revealNameAt(0, s) revealNameAt(1, s) revealNameAt(2, s) revealNameAt(3, s) revealNameAt(4, s)
-  revealNameAt(5, s) revealNameAt(6, s) revealNameAt(7, s) revealNameAt(8, s) revealNameAt(9, s)
+  for i in 0..10 {
+    if (playingMask & (1 << i)) {
+      let dead = if (deadMask & (1 << i)) then " (dead)" else ""
+      s = s .. "${seatName(i)}: ${roleText(seatRole[i])}${dead}  "
+    }
+  }
   return s
 }
 
@@ -1049,7 +1037,7 @@ let KEY_D = 2
 // NIGHT must not execute a tick later in NOMINATE (stale-intent bleed - e.g. a
 // W-spamming president insta-confirming the default nominee). Dequeue drops
 // any event whose phase no longer matches.
-mod queueInput(i: int, key: int) {
+fn queueInput(i: int, key: int) {
   if inputQueue.length() < 32 {
     inputQueue.push(phase * 64 + i * 4 + key)
   }
@@ -1058,9 +1046,9 @@ mod queueInput(i: int, key: int) {
 // Per-seat edge detection: rising edge on Forward -> W, Right -> A/D past the
 // deadzone, gated on live occupancy (empty seats' InputReaders alias the local
 // player, so their edges must be dropped). `fprev`/`rprev` are last tick's
-// buffered axes.
-mod readSeatInput(i: int, fwd: float, rgt: float, fprev: float, rprev: float) {
-  if (hereMask & (1 << i)) == 0 { return }
+// buffered axes; `here` is the live occupancy mask.
+fn readSeatInput(i: int, fwd: float, rgt: float, fprev: float, rprev: float, here: int) {
+  if (here & (1 << i)) == 0 { return }
   if fwd > 0.5 && fprev <= 0.5 { queueInput(i, KEY_W) }
   if rgt < -0.5 && rprev >= -0.5 { queueInput(i, KEY_A) }
   if rgt > 0.5 && rprev <= 0.5 { queueInput(i, KEY_D) }
@@ -1071,7 +1059,7 @@ mod readSeatInput(i: int, fwd: float, rgt: float, fprev: float, rprev: float) {
 // every phase mod inlines exactly ONCE: the per-key variants (legPresPick
 // 0/1/2, cycle -1/+1, vote ja/nein) are computed arguments, not three
 // separately inlined call sites. Keep this the queue's only dispatch target.
-mod tapKey(i: int, key: int) {
+mod tapKey(i: int, key: int, seated: int) {
   // LOBBY and GAMEOVER: W readies / unreadies. All-ready starts a (new) game;
   // the post-game reveal stays up until then (or until everyone leaves).
   if phase == PH_LOBBY || phase == PH_GAMEOVER {
@@ -1079,7 +1067,7 @@ mod tapKey(i: int, key: int) {
     return
   }
   // Stuck live game (everyone but one left): the last player resets to lobby.
-  if key == KEY_W && seatedNow <= 1 {
+  if key == KEY_W && seated <= 1 {
     resetPending = true
     return
   }
@@ -1132,20 +1120,10 @@ mod tapKey(i: int, key: int) {
   }
 }
 
-@label("Tick") chip on tick {
-  @label("Input Reading") chip {
-    readSeatInput(0, inp0.Forward, inp0.Right, f0p, r0p)
-    readSeatInput(1, inp1.Forward, inp1.Right, f1p, r1p)
-    readSeatInput(2, inp2.Forward, inp2.Right, f2p, r2p)
-    readSeatInput(3, inp3.Forward, inp3.Right, f3p, r3p)
-    readSeatInput(4, inp4.Forward, inp4.Right, f4p, r4p)
-    readSeatInput(5, inp5.Forward, inp5.Right, f5p, r5p)
-    readSeatInput(6, inp6.Forward, inp6.Right, f6p, r6p)
-    readSeatInput(7, inp7.Forward, inp7.Right, f7p, r7p)
-    readSeatInput(8, inp8.Forward, inp8.Right, f8p, r8p)
-    readSeatInput(9, inp9.Forward, inp9.Right, f9p, r9p)
-  }
-
+// One game step after input reading: pending round advance, one queued tap,
+// pending reset, lobby auto-start, board refresh. `seated` and `here` are the
+// live seat count and occupancy mask.
+mod stepGame(seated: int, here: int) {
   // Pending round advance runs BEFORE the dequeue: by the time any queued
   // event dispatches, the phase has moved on and stale tags drop it.
   if roundPending {
@@ -1158,7 +1136,7 @@ mod tapKey(i: int, key: int) {
       let ev = inputQueue[0]
       inputQueue.remove(0)
       if ev / 64 == phase {
-        tapKey((ev % 64) / 4, ev % 4)
+        tapKey((ev % 64) / 4, ev % 4, seated)
       }
     }
   }
@@ -1172,15 +1150,32 @@ mod tapKey(i: int, key: int) {
   // 5-10 seated are all ready. A finished game's reveal only clears once
   // everyone has left (-> lobby) or everyone readies up (-> new game).
   if phase == PH_LOBBY || phase == PH_GAMEOVER {
-    readyMask = readyMask & hereMask
-    if phase == PH_GAMEOVER && seatedNow == 0 { resetPending = true }
-    maybeStart()
+    readyMask = readyMask & here
+    if phase == PH_GAMEOVER && seated == 0 { resetPending = true }
+    maybeStart(seated)
   }
 
   if boardDirty {
     boardDirty = false
     refreshBoard()
   }
+}
+
+@label("Tick") chip on tick {
+  @label("Input Reading") chip {
+    readSeatInput(0, inp0.Forward, inp0.Right, f0p, r0p, hereMask)
+    readSeatInput(1, inp1.Forward, inp1.Right, f1p, r1p, hereMask)
+    readSeatInput(2, inp2.Forward, inp2.Right, f2p, r2p, hereMask)
+    readSeatInput(3, inp3.Forward, inp3.Right, f3p, r3p, hereMask)
+    readSeatInput(4, inp4.Forward, inp4.Right, f4p, r4p, hereMask)
+    readSeatInput(5, inp5.Forward, inp5.Right, f5p, r5p, hereMask)
+    readSeatInput(6, inp6.Forward, inp6.Right, f6p, r6p, hereMask)
+    readSeatInput(7, inp7.Forward, inp7.Right, f7p, r7p, hereMask)
+    readSeatInput(8, inp8.Forward, inp8.Right, f8p, r8p, hereMask)
+    readSeatInput(9, inp9.Forward, inp9.Right, f9p, r9p, hereMask)
+  }
+
+  stepGame(seatedNow, hereMask)
   serviceSeat(tick % 10) // occupancy watch + HUD; the tick counter IS the cursor
 }
 

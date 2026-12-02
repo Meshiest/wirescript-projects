@@ -1,0 +1,234 @@
+# Five players to a fascist win.
+0 player alice name Alice
+0 player bob name Bob
+0 player carol name Carol
+0 player dave name Dave
+0 player erin name Erin
+0 player frank name Frank
+0 player grace name Grace
+# -- Lobby: five sit and ready up --
+1 join alice
+2 join bob
+3 join carol
+4 join dave
+5 join erin
+6 spawn alice
+7 spawn bob
+8 spawn carol
+9 spawn dave
+10 spawn erin
+11 chat alice /sit 0
+12 chat bob /sit 1
+13 chat carol /sit 2
+14 chat dave /sit 3
+15 chat erin /sit 4
+16 chat alice /hud
+17 chat alice /w
+19 chat bob /w
+21 chat carol /w
+23 chat dave /w
+25 chat alice /hud
+26 chat alice /w
+28 chat alice /w
+30 chat erin /w
+32 chat alice /check
+# -- Night: fixed roles, everyone acknowledges --
+33 chat alice /rig
+34 chat alice /deck
+35 chat carol /hud
+36 chat dave /hud
+37 chat alice /w
+39 chat bob /w
+41 chat carol /w
+43 chat dave /w
+45 chat erin /w
+47 chat alice /pres 0
+48 chat alice /check
+# -- Government 1: Alice nominates Carol, Ja 3-2, liberal enacted --
+49 chat bob /d
+51 chat alice /d
+53 chat alice /w
+55 chat alice /hud
+56 chat alice /w
+58 chat alice /check
+59 chat alice /a
+61 chat bob /a
+63 chat erin /a
+65 chat erin /d
+67 chat alice /check
+68 chat carol /a
+70 chat dave /d
+72 chat alice /check
+73 chat erin /hud
+74 chat alice /w
+76 chat bob /w
+78 chat carol /w
+80 chat dave /w
+82 chat erin /w
+84 chat alice /check
+85 chat alice /hud
+86 chat alice /a
+88 chat alice /w
+90 chat alice /w
+92 chat carol /hud
+93 chat carol /w
+95 chat carol /a
+97 chat carol /a
+99 chat alice /check
+# -- Government 2: Bob nominates Erin, Nein, tracker 1 --
+100 chat bob /d
+102 chat bob /w
+104 chat bob /w
+106 chat alice /a
+108 chat bob /a
+110 chat carol /d
+112 chat dave /d
+114 chat erin /d
+116 chat alice /w
+118 chat bob /w
+120 chat carol /w
+122 chat dave /w
+124 chat erin /w
+126 chat alice /check
+# -- Governments 3 and 4 fail: chaos enacts the top policy --
+127 chat carol /w
+129 chat carol /w
+131 chat alice /d
+133 chat bob /d
+135 chat carol /d
+137 chat dave /d
+139 chat erin /d
+141 chat alice /w
+143 chat bob /w
+145 chat carol /w
+147 chat dave /w
+149 chat erin /w
+151 chat dave /w
+153 chat dave /w
+155 chat alice /d
+157 chat bob /d
+159 chat carol /d
+161 chat dave /d
+163 chat erin /d
+165 chat alice /check
+166 chat alice /w
+168 chat bob /w
+170 chat carol /w
+172 chat dave /w
+174 chat erin /w
+176 chat alice /check
+# -- Government 5: Erin + Alice, fascist enacted --
+177 chat erin /w
+179 chat erin /w
+181 chat alice /a
+183 chat bob /a
+185 chat carol /a
+187 chat dave /a
+189 chat erin /a
+191 chat alice /w
+193 chat bob /w
+195 chat carol /w
+197 chat dave /w
+199 chat erin /w
+201 chat erin /a
+203 chat erin /a
+205 chat alice /a
+207 chat alice /a
+209 chat alice /check
+# -- Government 6: Alice + Bob, third fascist: Policy Peek --
+210 chat alice /w
+212 chat alice /w
+214 chat alice /a
+216 chat bob /a
+218 chat carol /a
+220 chat dave /a
+222 chat erin /a
+224 chat alice /w
+226 chat bob /w
+228 chat carol /w
+230 chat dave /w
+232 chat erin /w
+234 chat alice /a
+236 chat alice /a
+238 chat bob /a
+240 chat bob /a
+242 chat alice /check
+243 chat alice /hud
+244 chat alice /w
+246 chat alice /w
+248 chat alice /check
+# -- Government 7: Bob + Carol (not Hitler), fourth fascist: Bob executes Erin --
+249 chat bob /w
+251 chat bob /w
+253 chat alice /a
+255 chat bob /a
+257 chat carol /a
+259 chat dave /a
+261 chat erin /a
+263 chat alice /w
+265 chat bob /w
+267 chat carol /w
+269 chat dave /w
+271 chat erin /w
+273 chat bob /w
+275 chat bob /w
+277 chat carol /a
+279 chat carol /a
+281 chat alice /check
+282 chat bob /d
+284 chat bob /d
+286 chat alice /check
+287 chat bob /w
+289 chat bob /w
+291 chat alice /check
+# -- Government 8: fresh deck; Carol + Alice, fifth fascist: Carol executes Bob --
+292 chat alice /deck
+293 chat carol /d
+295 chat carol /w
+297 chat carol /w
+299 chat alice /a
+301 chat bob /a
+303 chat carol /a
+305 chat dave /d
+307 chat erin /a
+309 chat alice /check
+310 chat alice /w
+312 chat bob /w
+314 chat carol /w
+316 chat dave /w
+318 chat carol /a
+320 chat carol /a
+322 chat alice /w
+324 chat alice /a
+326 chat alice /a
+328 chat alice /check
+329 chat carol /a
+331 chat carol /w
+333 chat carol /w
+335 chat alice /check
+# -- Government 9: Dave + Carol; Carol proposes a veto, Dave agrees --
+336 chat dave /w
+338 chat dave /w
+340 chat alice /a
+342 chat carol /a
+344 chat dave /a
+346 chat alice /w
+348 chat carol /w
+350 chat dave /w
+352 chat dave /w
+354 chat dave /w
+356 chat carol /w
+358 chat dave /hud
+359 chat alice /check
+360 chat dave /d
+362 chat dave /a
+364 chat dave /a
+366 chat alice /check
+# -- Government 10: Alice nominates Dave, Hitler elected after three fascist policies --
+367 chat alice /w
+369 chat alice /w
+371 chat alice /a
+373 chat carol /a
+375 chat dave /a
+377 chat alice /check
+378 chat carol /hud

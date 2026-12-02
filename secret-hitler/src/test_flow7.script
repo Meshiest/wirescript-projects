@@ -1,0 +1,185 @@
+# Seven players: investigate, special election, a refused veto, last player resets.
+0 player alice name Alice
+0 player bob name Bob
+0 player carol name Carol
+0 player dave name Dave
+0 player erin name Erin
+0 player frank name Frank
+0 player grace name Grace
+# -- Lobby: seven sit and ready up --
+1 join alice
+2 join bob
+3 join carol
+4 join dave
+5 join erin
+6 join frank
+7 join grace
+8 spawn alice
+9 spawn bob
+10 spawn carol
+11 spawn dave
+12 spawn erin
+13 spawn frank
+14 spawn grace
+15 chat alice /sit 0
+16 chat bob /sit 1
+17 chat carol /sit 2
+18 chat dave /sit 3
+19 chat erin /sit 4
+20 chat frank /sit 5
+21 chat grace /sit 6
+22 chat alice /w
+24 chat bob /w
+26 chat carol /w
+28 chat dave /w
+30 chat erin /w
+32 chat frank /w
+34 chat grace /w
+36 chat alice /check
+37 chat alice /rig
+38 chat alice /deck
+39 chat alice /w
+41 chat bob /w
+43 chat carol /w
+45 chat dave /w
+47 chat erin /w
+49 chat frank /w
+51 chat grace /w
+53 chat alice /pres 0
+# -- 7p government 1: Alice + Bob, first fascist, no power --
+54 chat alice /w
+56 chat alice /w
+58 chat alice /a
+60 chat bob /a
+62 chat carol /a
+64 chat dave /a
+66 chat erin /a
+68 chat frank /a
+70 chat grace /a
+72 chat alice /w
+74 chat bob /w
+76 chat carol /w
+78 chat dave /w
+80 chat erin /w
+82 chat frank /w
+84 chat grace /w
+86 chat alice /a
+88 chat alice /a
+90 chat bob /a
+92 chat bob /a
+94 chat alice /check
+# -- 7p government 2: Bob + Carol, second fascist: Bob investigates Dave --
+95 chat bob /w
+97 chat bob /w
+99 chat alice /a
+101 chat bob /a
+103 chat carol /a
+105 chat dave /a
+107 chat erin /a
+109 chat frank /a
+111 chat grace /a
+113 chat alice /w
+115 chat bob /w
+117 chat carol /w
+119 chat dave /w
+121 chat erin /w
+123 chat frank /w
+125 chat grace /w
+127 chat bob /w
+129 chat bob /w
+131 chat carol /a
+133 chat carol /a
+135 chat alice /check
+136 chat bob /d
+138 chat bob /w
+140 chat bob /w
+142 chat bob /hud
+143 chat alice /check
+144 chat bob /w
+146 chat bob /w
+# -- 7p government 3: Carol + Dave, third fascist: special election of Frank --
+148 chat carol /w
+150 chat carol /w
+152 chat alice /a
+154 chat bob /a
+156 chat carol /a
+158 chat dave /a
+160 chat erin /a
+162 chat frank /a
+164 chat grace /a
+166 chat alice /w
+168 chat bob /w
+170 chat carol /w
+172 chat dave /w
+174 chat erin /w
+176 chat frank /w
+178 chat grace /w
+180 chat carol /w
+182 chat carol /w
+184 chat dave /a
+186 chat dave /a
+188 chat alice /check
+189 chat carol /d
+191 chat carol /d
+193 chat alice /check
+194 chat carol /w
+196 chat carol /w
+198 chat alice /check
+# -- 7p government 4: Frank's special government fails, rotation resumes at Dave --
+199 chat frank /w
+201 chat frank /w
+203 chat alice /d
+205 chat bob /d
+207 chat carol /d
+209 chat dave /d
+211 chat erin /d
+213 chat frank /d
+215 chat grace /d
+217 chat alice /w
+219 chat bob /w
+221 chat carol /w
+223 chat dave /w
+225 chat erin /w
+227 chat frank /w
+229 chat grace /w
+231 chat alice /check
+# -- 7p government 5: track set to 5 fascists; Dave + Erin, veto refused, liberal enacted --
+232 chat alice /fasc 5
+233 chat dave /w
+235 chat dave /w
+237 chat alice /a
+239 chat bob /a
+241 chat carol /a
+243 chat dave /a
+245 chat erin /a
+247 chat frank /a
+249 chat grace /a
+251 chat alice /w
+253 chat bob /w
+255 chat carol /w
+257 chat dave /w
+259 chat erin /w
+261 chat frank /w
+263 chat grace /w
+265 chat dave /a
+267 chat dave /a
+269 chat erin /w
+271 chat alice /check
+272 chat dave /d
+274 chat dave /d
+276 chat alice /check
+277 chat erin /w
+279 chat erin /hud
+280 chat erin /d
+282 chat erin /d
+284 chat alice /check
+# -- Everyone else leaves; the last player resets to the lobby --
+285 chat bob /stand
+286 chat carol /stand
+287 chat dave /stand
+288 chat erin /stand
+289 chat frank /stand
+290 chat grace /stand
+291 chat alice /hud
+292 chat alice /w
+294 chat alice /check

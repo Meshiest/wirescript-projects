@@ -1,13 +1,12 @@
-// Test: action cost/gain/seatNamei/claim/blocker/name tables. Pulse `start`; result to chat.
+// Test: action cost/gain/targeted/claim/blocker/name tables. Runs on load; result to chat.
 
 import { CARD_DUKE, CARD_ASSASSIN, CARD_AMBASSADOR, CARD_CAPTAIN, CARD_CONTESSA } from "cards"
 import { ACT_INCOME, ACT_FOREIGN_AID, ACT_COUP, ACT_TAX, ACT_ASSASSINATE,
   ACT_EXCHANGE, ACT_STEAL, ACT_COUNT, actionCost, actionGain, actionTargeted,
   actionClaim, actionBlocker, actionName } from "actions"
 
-in start: exec
 
-on start {
+on Loaded() {
   let c1 = if ACT_COUNT != 7 then "ACT_COUNT=${ACT_COUNT} exp=7\n" else ""
   let c2 = if actionCost(ACT_COUP) != 7 then "cost_coup=${actionCost(ACT_COUP)} exp=7\n" else ""
   let c3 = if actionCost(ACT_ASSASSINATE) != 3 then "cost_assassinate=${actionCost(ACT_ASSASSINATE)} exp=3\n" else ""

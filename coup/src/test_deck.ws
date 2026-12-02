@@ -1,5 +1,5 @@
-// Test: deck copy scaling, role-exact composition, draw/return. Pulse
-// `start`; result to chat.
+// Test: deck copy scaling, role-exact composition, draw/return. Runs on
+// load; result to chat.
 
 import { CARD_DUKE, CARD_ASSASSIN, CARD_AMBASSADOR, CARD_CAPTAIN, CARD_CONTESSA } from "cards"
 import { deckCopies, deckBuild, deckDraw, deckReturn } from "deck"
@@ -7,7 +7,6 @@ import { deckCopies, deckBuild, deckDraw, deckReturn } from "deck"
 var d: int[]
 var e: int[]
 
-in start: exec
 
 // Removes exactly `copies` occurrences of `role` from arr, mirroring
 // deckAddRole's own unconditional/guarded push shape. Returns false if the
@@ -37,7 +36,7 @@ mod expectRoleCount(arr: int[], role: int, copies: int) -> bool {
   return true
 }
 
-on start {
+on Loaded() {
   // copies scale with the table: 3 up to six players, 4 at seven, 5 at nine.
   // Pin both sides of both boundaries (6/7 and 8/9). Pure over constant
   // inputs, so these stay as independent `let`s.

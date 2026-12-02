@@ -1,4 +1,4 @@
-// Test: eligibility matrix, rotation, target cycling. Pulse `start`; result to chat.
+// Test: eligibility matrix, rotation, target cycling. Runs on load (or pulse `start`); result to chat.
 
 import { TGT_ANY, TGT_INVESTIGATE, TGT_NOMINEE, allowedTarget, nextAlive, nextTarget } from "gov"
 
@@ -16,7 +16,7 @@ mod setup5() {
   inv = 0
 }
 
-on start {
+mod runChecks() {
   setup5()
 
   // -- nextAlive walks occupied seats ascending with wrap --
@@ -74,3 +74,6 @@ on start {
   let ok = if msg == "" then "ok" else msg
   BroadcastChatMessage("sh_gov: ${ok}")
 }
+
+on Loaded() { runChecks() }
+on start { runChecks() }

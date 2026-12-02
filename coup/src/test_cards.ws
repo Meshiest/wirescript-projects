@@ -1,4 +1,4 @@
-// Test: card role table + name/icon/text lookups. Pulse `start`; result to chat.
+// Test: card role table + name/icon/text lookups. Runs on load; result to chat.
 
 import { CARD_NONE, CARD_DUKE, CARD_ASSASSIN, CARD_AMBASSADOR, CARD_CAPTAIN,
   CARD_CONTESSA, CARD_HIDDEN, ROLE_COUNT, cardName, cardText, cardIcon, cardTextColored } from "cards"

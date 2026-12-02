@@ -38,7 +38,7 @@ physical board and run the entire game for **2-8 players**.
 | `deck.ws` | 150-card deck: build, draw (with reshuffle), deal-pop, discard |
 | `grid.ws` | Hand grid: column-clear, all-face-up test, hand-sum |
 | `scoring.ws` | Round scoring: round-ender doubling, cumulative totals, lowest-seat winner |
-| `test_*.ws` | Unit tests (real `.ws` programs that assert against known outputs) |
+| `test_*.ws` | Tests: self-checks that also run in game, `@test`s, and whole games driven by a `.script` (`wirescript test <dir>` runs them in the simulator) |
 
 ## Board contract
 

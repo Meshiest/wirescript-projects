@@ -1,4 +1,4 @@
-import { CARD_DUKE, CARD_ASSASSIN, CARD_AMBASSADOR, CARD_CAPTAIN, CARD_CONTESSA } from "cards"
+import { CARD_DUKE, ROLE_COUNT } from "cards"
 
 // Copies of each role, scaled to the table so a three-player game is not
 // drawing from a diluted deck. 3/4/5 copies gives a 15/20/25 card deck.
@@ -6,7 +6,7 @@ mod deckCopies(playerCount: int) -> int {
   return 3 + (playerCount > 6) + (playerCount > 8)
 }
 
-// There are no loops, so the copies beyond the guaranteed three are unrolled.
+// Appends `copies` cards of one role.
 mod deckAddRole(d: int[], role: int, copies: int) {
   static var pending: int[]
   pending.clear()
@@ -15,11 +15,10 @@ mod deckAddRole(d: int[], role: int, copies: int) {
 }
 
 mod deckBuild(d: int[], copies: int) {
-  deckAddRole(d, CARD_DUKE, copies)
-  deckAddRole(d, CARD_ASSASSIN, copies)
-  deckAddRole(d, CARD_AMBASSADOR, copies)
-  deckAddRole(d, CARD_CAPTAIN, copies)
-  deckAddRole(d, CARD_CONTESSA, copies)
+  // Role ids run Duke (1) through Contessa (5), in that order.
+  for role in count(ROLE_COUNT, from = CARD_DUKE) {
+    deckAddRole(d, role, copies)
+  }
   d.shuffle()
 }
 

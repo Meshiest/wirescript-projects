@@ -1,4 +1,4 @@
-// Test: fascist board power LUT + role distribution. Pulse `start`; result to chat.
+// Test: fascist board power LUT + role distribution. Runs on load (or pulse `start`); result to chat.
 
 import { PW_EXECUTE, PW_INVESTIGATE, PW_NONE, PW_PEEK, PW_SPECIAL, fascistCount, liberalCount, powerAt } from "powers"
 
@@ -18,7 +18,7 @@ mod chkRoles(pc: int, wantF: int, wantL: int) -> string {
   return cf .. cl
 }
 
-on start {
+mod runChecks() {
   // 5-6p board: -, -, Peek, Kill, Kill, (win)
   let b0 = chk(5, 1, PW_NONE) .. chk(5, 2, PW_NONE) .. chk(6, 3, PW_PEEK)
     .. chk(5, 4, PW_EXECUTE) .. chk(6, 5, PW_EXECUTE) .. chk(5, 6, PW_NONE)
@@ -35,3 +35,6 @@ on start {
   let ok = if msg == "" then "ok" else msg
   BroadcastChatMessage("sh_powers: ${ok}")
 }
+
+on Loaded() { runChecks() }
+on start { runChecks() }

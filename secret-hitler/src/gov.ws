@@ -1,5 +1,6 @@
 // Secret Hitler - eligibility, rotation, election tracker. Pure logic over seat
-// bitmasks (bit i = seat i). Tested by test_gov.ws + test_tracker.ws.
+// bitmasks (bit i = seat i). Tested by test_gov.ws, test_tracker.ws and
+// test_logic.ws.
 
 // -- Target-picker modes --
 let TGT_NOMINEE = 0     // chancellor nomination (term limits apply)
@@ -23,55 +24,43 @@ mod allowedTarget(seat: int, mode: int, presSeat: int, playing: int, dead: int, 
   return alive && notSelf && termOk && notInvestigated
 }
 
-// Next playing, living seat clockwise (ascending index, wrap at 10). Unrolled
-// 9-step probe; returns `start` if no other living seat exists.
+// First seat not in `barred` (bit i = seat i), probing start+dir,
+// start+2*dir, ... and `start` itself last, wrapping at 10. -1 if every seat
+// is barred. Pure parameters, so it is safe in a spawned prefab too.
+fn firstOpenSeat(start: int, dir: int, barred: int) -> int {
+  var pick: int = -1
+  for k in 1..11 {
+    let s = (start + dir * k + 10 * k) % 10
+    if (barred & (1 << s)) == 0 {
+      pick = s
+      break
+    }
+  }
+  return pick
+}
+
+// Next playing, living seat clockwise (ascending index, wrap at 10); returns
+// `start` if no other living seat exists.
 mod nextAlive(start: int, playing: int, dead: int) -> int {
-  let s1 = (start + 1) % 10
-  if isAlive(s1, playing, dead) { return s1 }
-  let s2 = (start + 2) % 10
-  if isAlive(s2, playing, dead) { return s2 }
-  let s3 = (start + 3) % 10
-  if isAlive(s3, playing, dead) { return s3 }
-  let s4 = (start + 4) % 10
-  if isAlive(s4, playing, dead) { return s4 }
-  let s5 = (start + 5) % 10
-  if isAlive(s5, playing, dead) { return s5 }
-  let s6 = (start + 6) % 10
-  if isAlive(s6, playing, dead) { return s6 }
-  let s7 = (start + 7) % 10
-  if isAlive(s7, playing, dead) { return s7 }
-  let s8 = (start + 8) % 10
-  if isAlive(s8, playing, dead) { return s8 }
-  let s9 = (start + 9) % 10
-  if isAlive(s9, playing, dead) { return s9 }
-  return start
+  let next = firstOpenSeat(start, 1, ~playing | dead)
+  return if next < 0 then start else next
+}
+
+// The seats allowedTarget rejects for `mode`, as a mask (bit i = seat i).
+mod barredSeats(mode: int, presSeat: int, playing: int, dead: int, investigated: int, lastPres: int, lastChanc: int, aliveCount: int) -> int {
+  let selfBit = if presSeat >= 0 then 1 << presSeat else 0
+  let chanc = if lastChanc >= 0 then 1 << lastChanc else 0
+  let pres = if lastPres >= 0 && aliveCount > 5 then 1 << lastPres else 0
+  let term = if mode == TGT_NOMINEE then chanc | pres else 0
+  let inv = if mode == TGT_INVESTIGATE then investigated else 0
+  return ~playing | dead | selfBit | term | inv
 }
 
 // Next allowed seat from `start` in direction `dir` (+1 or -1), wrapping; -1 if
-// no seat is allowed. Unrolled 10-step probe (includes `start` itself last so a
-// lone valid pick stays reachable).
+// no seat is allowed. `start` itself is probed last so a lone valid pick stays
+// reachable.
 mod nextTarget(start: int, dir: int, mode: int, presSeat: int, playing: int, dead: int, investigated: int, lastPres: int, lastChanc: int, aliveCount: int) -> int {
-  let s1 = (start + dir + 10) % 10
-  if allowedTarget(s1, mode, presSeat, playing, dead, investigated, lastPres, lastChanc, aliveCount) { return s1 }
-  let s2 = (start + dir * 2 + 20) % 10
-  if allowedTarget(s2, mode, presSeat, playing, dead, investigated, lastPres, lastChanc, aliveCount) { return s2 }
-  let s3 = (start + dir * 3 + 30) % 10
-  if allowedTarget(s3, mode, presSeat, playing, dead, investigated, lastPres, lastChanc, aliveCount) { return s3 }
-  let s4 = (start + dir * 4 + 40) % 10
-  if allowedTarget(s4, mode, presSeat, playing, dead, investigated, lastPres, lastChanc, aliveCount) { return s4 }
-  let s5 = (start + dir * 5 + 50) % 10
-  if allowedTarget(s5, mode, presSeat, playing, dead, investigated, lastPres, lastChanc, aliveCount) { return s5 }
-  let s6 = (start + dir * 6 + 60) % 10
-  if allowedTarget(s6, mode, presSeat, playing, dead, investigated, lastPres, lastChanc, aliveCount) { return s6 }
-  let s7 = (start + dir * 7 + 70) % 10
-  if allowedTarget(s7, mode, presSeat, playing, dead, investigated, lastPres, lastChanc, aliveCount) { return s7 }
-  let s8 = (start + dir * 8 + 80) % 10
-  if allowedTarget(s8, mode, presSeat, playing, dead, investigated, lastPres, lastChanc, aliveCount) { return s8 }
-  let s9 = (start + dir * 9 + 90) % 10
-  if allowedTarget(s9, mode, presSeat, playing, dead, investigated, lastPres, lastChanc, aliveCount) { return s9 }
-  let s10 = (start + dir * 10 + 100) % 10
-  if allowedTarget(s10, mode, presSeat, playing, dead, investigated, lastPres, lastChanc, aliveCount) { return s10 }
-  return -1
+  return firstOpenSeat(start, dir, barredSeats(mode, presSeat, playing, dead, investigated, lastPres, lastChanc, aliveCount))
 }
 
 // -- Election tracker --

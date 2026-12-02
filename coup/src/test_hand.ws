@@ -1,10 +1,9 @@
-// Test: influence/hand bit-math helpers. Pulse `start`; result to chat.
+// Test: influence/hand bit-math helpers. Runs on load; result to chat.
 
 import { influenceOf, seatDead, slotValue, packSeat } from "hand"
 
-in start: exec
 
-on start {
+on Loaded() {
   // seat 3 has lost its A card only
   let c1 = if influenceOf(3, 8, 0) != 1 then "influence_3_8_0=${influenceOf(3, 8, 0)} exp=1\n" else ""
   let c2 = if influenceOf(3, 0, 0) != 2 then "influence_3_0_0=${influenceOf(3, 0, 0)} exp=2\n" else ""

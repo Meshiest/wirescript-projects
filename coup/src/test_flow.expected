@@ -1,0 +1,268 @@
+[bob text 6] <br><br><br><br><br><br><br>
+[bob text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 0/2 ready
+[bob text 5] You are <color="f66">NOT READY</> (0/2)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - need 1 more seated
+[carol text 6] <br><br><br><br><br><br><br>
+[carol text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 0/3 ready
+[carol text 5] You are <color="f66">NOT READY</> (0/3)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready
+[dave text 6] <br><br><br><br><br><br><br>
+[dave text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 0/4 ready
+[dave text 5] You are <color="f66">NOT READY</> (0/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready
+[alice text 6] <br><br><br><br><br><br><br>
+[alice text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 0/4 ready
+[alice text 5] You are <color="f66">NOT READY</> (0/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready
+[bob text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 0/4 ready
+[bob text 5] You are <color="f66">NOT READY</> (0/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready
+[carol text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 0/4 ready
+[carol text 5] You are <color="f66">NOT READY</> (0/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready
+[alice text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 1/4 ready
+[alice text 5] You are <color="8f8">READY</> (1/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to unready - starts when all ready
+[bob text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 1/4 ready
+[bob text 5] You are <color="f66">NOT READY</> (1/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready
+[carol text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 1/4 ready
+[carol text 5] You are <color="f66">NOT READY</> (1/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready
+[dave text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 1/4 ready
+[dave text 5] You are <color="f66">NOT READY</> (1/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready
+[alice text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 2/4 ready
+[alice text 5] You are <color="8f8">READY</> (2/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to unready - starts when all ready
+[bob text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 2/4 ready
+[bob text 5] You are <color="8f8">READY</> (2/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to unready - starts when all ready
+[carol text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 2/4 ready
+[carol text 5] You are <color="f66">NOT READY</> (2/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready
+[dave text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 2/4 ready
+[dave text 5] You are <color="f66">NOT READY</> (2/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to ready up - starts when all ready
+[alice text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 3/4 ready
+[alice text 5] You are <color="8f8">READY</> (3/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to unready - starts when all ready
+[bob text 3] <size="42"><font="orbitron">coup</></><br>Sit down and tap <b>forward</> (<inputAxis>MoveForward</>) to ready up (3-10 players) - 3/4 ready
+[bob text 5] You are <color="8f8">READY</> (3/4)<br>Tap <b>forward</> (<inputAxis>MoveForward</>) to unready - starts when all ready
+[carol text 6] <br><br><br><br><br><br><br>Game start with 4 players
+[carol text 3] It's <b>Alice</>'s turn
+[carol text 5] 
+[carol text 2] Your cards: <color="222222"><b><icon>skull</></></> Assassin, <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador   Coins: 2
+board turn=1 playing=15 deck=7 p0=512 p1=512 p2=512 p3=512
+[dave text 6] <br><br><br><br><br><br><br>Game start with 4 players
+[dave text 3] It's <b>Alice</>'s turn
+[dave text 5] 
+[dave text 2] Your cards: <color="8800AA"><b><icon>star</></></> Duke, <color="8888FF"><b><icon>anchor</></></> Captain   Coins: 2
+[alice text 6] <br><br><br><br><br><br><br>Game start with 4 players
+[alice text 3] It's Your Turn
+[alice text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     <color="666">Assassinate</>     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+[alice text 2] Your cards: <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador, <color="8888FF"><b><icon>anchor</></></> Captain   Coins: 2
+[bob text 6] <br><br><br><br><br><br><br>Game start with 4 players
+[bob text 3] It's <b>Alice</>'s turn
+[bob text 5] 
+[bob text 2] Your cards: <color="8888FF"><b><icon>anchor</></></> Captain, <color="222222"><b><icon>skull</></></> Assassin   Coins: 2
+[alice text 5] [ <color="ff0">Income</> ]   Foreign Aid     <color="666">Coup</>     Tax     <color="666">Assassinate</>     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><b>forward</> (<inputAxis>MoveForward</>) = confirm  <inputAxis>MoveLeft</> = change
+board turn=1 playing=15 deck=7 p0=768 p1=512 p2=512 p3=512
+board turn=2 playing=15 deck=7 p0=768 p1=512 p2=512 p3=512
+[alice text 6] <br><br><br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)
+[alice text 3] It's <b>Bob</>'s turn
+[alice text 5] 
+[alice text 2] Your cards: <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador, <color="8888FF"><b><icon>anchor</></></> Captain   Coins: 3
+[bob text 6] <br><br><br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)
+[bob text 3] It's Your Turn
+[bob text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     <color="666">Assassinate</>     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+[carol text 6] <br><br><br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)
+[carol text 3] It's <b>Bob</>'s turn
+[dave text 6] <br><br><br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)
+[dave text 3] It's <b>Bob</>'s turn
+[alice text 6] <br><br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)
+[alice text 5] <b>back</> (<inputAxis>MoveForward</>) to Block <b>Bob</>'s Foreign Aid
+board turn=2 playing=15 deck=7 p0=768 p1=1024 p2=512 p3=512
+[bob text 6] <br><br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)
+[bob text 3] It's <b>Carol</>'s turn
+[bob text 5] 
+[bob text 2] Your cards: <color="8888FF"><b><icon>anchor</></></> Captain, <color="222222"><b><icon>skull</></></> Assassin   Coins: 4
+board turn=4 playing=15 deck=7 p0=768 p1=1024 p2=512 p3=512
+[carol text 6] <br><br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)
+[carol text 3] It's Your Turn
+[carol text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     <color="666">Assassinate</>     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select<br><b>back</> (<inputAxis>MoveForward</>) to Block <b>Bob</>'s Foreign Aid
+[dave text 6] <br><br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)
+[dave text 3] It's <b>Carol</>'s turn
+[dave text 5] <b>back</> (<inputAxis>MoveForward</>) to Block <b>Bob</>'s Foreign Aid
+[alice text 3] It's <b>Carol</>'s turn
+[carol text 6] <br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)
+[carol text 3] Dave BLOCKS (claims <color="8800AA"><b><icon>star</></></> Duke)
+[carol text 5] <b>Bob</> is answering <b>Dave</>'s block - Foreign Aid<br><b><inputAction>Jump</></> to challenge <b>Dave</>'s block (claims <color="8800AA"><b><icon>star</></></> Duke)
+board turn=4 playing=15 deck=7 p0=768 p1=512 p2=512 p3=512
+[dave text 6] <br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)
+[dave text 3] Dave BLOCKS (claims <color="8800AA"><b><icon>star</></></> Duke)
+[dave text 5] <b>Bob</> is answering <b>Dave</>'s block - Foreign Aid
+[alice text 6] <br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)
+[alice text 3] Dave BLOCKS (claims <color="8800AA"><b><icon>star</></></> Duke)
+[alice text 5] <b>Bob</> is answering <b>Dave</>'s block - Foreign Aid<br><b><inputAction>Jump</></> to challenge <b>Dave</>'s block (claims <color="8800AA"><b><icon>star</></></> Duke)
+[bob text 6] <br><br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)
+[bob text 3] Dave BLOCKS (claims <color="8800AA"><b><icon>star</></></> Duke)
+[bob text 5] Press <b>forward</> (<inputAxis>MoveForward</>) again to confirm accepting <b>Dave</>'s block<br><b><inputAction>Jump</></> to challenge <b>Dave</>'s block (claims <color="8800AA"><b><icon>star</></></> Duke)
+[bob text 2] Your cards: <color="8888FF"><b><icon>anchor</></></> Captain, <color="222222"><b><icon>skull</></></> Assassin   Coins: 2
+board turn=8 playing=15 deck=7 p0=768 p1=512 p2=512 p3=512
+[alice text 6] <br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block
+[alice text 3] It's <b>Dave</>'s turn
+[alice text 5] 
+[bob text 6] <br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block
+[bob text 3] It's <b>Dave</>'s turn
+[bob text 5] 
+[carol text 6] <br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block
+[carol text 3] It's <b>Dave</>'s turn
+[carol text 5] 
+[dave text 6] <br><br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block
+[dave text 3] It's Your Turn
+[dave text 5]   Income   [ Foreign Aid ]   <color="666">Coup</>     Tax     <color="666">Assassinate</>     Exchange     Steal  <br><size="14">-> Foreign Aid: +2 coins - claims nothing, blockable by Duke</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+[dave text 5]   Income     Foreign Aid     <color="666">Coup</>   [ <color="ff0">Tax</> ]   <color="666">Assassinate</>     Exchange     Steal  <br><size="14">-> Tax: +3 coins - claims Duke</><br><b>forward</> (<inputAxis>MoveForward</>) = confirm  <inputAxis>MoveLeft</> = change
+board turn=8 playing=15 deck=7 p0=768 p1=512 p2=512 p3=1280
+board turn=1 playing=15 deck=7 p0=768 p1=512 p2=512 p3=1280
+[alice text 6] <br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)
+[alice text 3] Dave: Tax (claims <color="8800AA"><b><icon>star</></></> Duke)<br>It's Your Turn
+[alice text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select<br><b><inputAction>Jump</></> to challenge <b>Dave</>'s Tax (claims <color="8800AA"><b><icon>star</></></> Duke)
+[bob text 6] <br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)
+[bob text 3] Dave: Tax (claims <color="8800AA"><b><icon>star</></></> Duke)<br>It's <b>Alice</>'s turn
+[bob text 5] <b><inputAction>Jump</></> to challenge <b>Dave</>'s Tax (claims <color="8800AA"><b><icon>star</></></> Duke)
+[carol text 6] <br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)
+[carol text 3] Dave: Tax (claims <color="8800AA"><b><icon>star</></></> Duke)<br>It's <b>Alice</>'s turn
+[carol text 5] <b><inputAction>Jump</></> to challenge <b>Dave</>'s Tax (claims <color="8800AA"><b><icon>star</></></> Duke)
+[dave text 6] <br><br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)
+[dave text 3] Dave: Tax (claims <color="8800AA"><b><icon>star</></></> Duke)<br>It's <b>Alice</>'s turn
+[dave text 5] 
+[dave text 2] Your cards: <color="8800AA"><b><icon>star</></></> Duke, <color="8888FF"><b><icon>anchor</></></> Captain   Coins: 5
+board turn=1 playing=15 deck=7 p0=1023 p1=512 p2=512 p3=1280
+[alice text 6] <br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence
+[alice text 3] It's Your Turn
+[alice text 5] You are discarding a card<br>[ <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador ]   <color="8888FF"><b><icon>anchor</></></> Captain  <br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+[bob text 6] <br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence
+[bob text 3] It's <b>Alice</>'s turn
+[bob text 5] <b>Alice</> is choosing a card to discard
+[carol text 6] <br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence
+[carol text 3] It's <b>Alice</>'s turn
+[carol text 5] <b>Alice</> is choosing a card to discard
+[dave text 6] <br>Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence
+[dave text 3] It's <b>Alice</>'s turn
+[dave text 5] <b>Alice</> is choosing a card to discard
+[alice text 5] You are discarding a card<br>  <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador   [ <color="ff0"><b><icon>anchor</></> Captain</> ]<br><b>forward</> (<inputAxis>MoveForward</>) = confirm  <inputAxis>MoveLeft</> = change
+[carol text 5] 
+board turn=1 playing=15 deck=7 p0=832 p1=512 p2=512 p3=1280
+[dave text 5] 
+[alice text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+[alice text 2] Your cards: <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador   Coins: 3
+[bob text 5] 
+[alice text 5] [ <color="ff0">Income</> ]   Foreign Aid     <color="666">Coup</>     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><b>forward</> (<inputAxis>MoveForward</>) = confirm  <inputAxis>MoveLeft</> = change
+board turn=1 playing=15 deck=7 p0=1088 p1=512 p2=512 p3=1280
+board turn=2 playing=15 deck=7 p0=1088 p1=512 p2=512 p3=1280
+[alice text 6] Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)
+[alice text 3] It's <b>Bob</>'s turn
+[alice text 5] 
+[alice text 2] Your cards: <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador   Coins: 4
+[bob text 6] Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)
+[bob text 3] It's Your Turn
+[bob text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     <color="666">Assassinate</>     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+[carol text 6] Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)
+[carol text 3] It's <b>Bob</>'s turn
+[dave text 6] Game start with 4 players<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)
+[dave text 3] It's <b>Bob</>'s turn
+board turn=2 playing=15 deck=7 p0=1088 p1=768 p2=512 p3=1280
+board turn=4 playing=15 deck=7 p0=1088 p1=768 p2=512 p3=1280
+[alice text 6] <b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)
+[alice text 3] It's <b>Carol</>'s turn
+[bob text 6] <b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)
+[bob text 3] It's <b>Carol</>'s turn
+[bob text 5] 
+[bob text 2] Your cards: <color="8888FF"><b><icon>anchor</></></> Captain, <color="222222"><b><icon>skull</></></> Assassin   Coins: 3
+[carol text 6] <b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)
+[carol text 3] It's Your Turn
+[carol text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     <color="666">Assassinate</>     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+[dave text 6] <b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)
+[dave text 3] It's <b>Carol</>'s turn
+board turn=4 playing=15 deck=7 p0=1088 p1=768 p2=768 p3=1280
+board turn=8 playing=15 deck=7 p0=1088 p1=768 p2=768 p3=1280
+[alice text 6] <b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)
+[alice text 3] It's <b>Dave</>'s turn
+[bob text 6] <b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)
+[bob text 3] It's <b>Dave</>'s turn
+[carol text 6] <b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)
+[carol text 3] It's <b>Dave</>'s turn
+[carol text 5] 
+[carol text 2] Your cards: <color="222222"><b><icon>skull</></></> Assassin, <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador   Coins: 3
+[dave text 6] <b>Bob</> takes Foreign Aid (+2 coins)<br><b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)
+[dave text 3] It's Your Turn
+[dave text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+[dave text 5]   Income     Foreign Aid     <color="666">Coup</>   [ Tax ]   Assassinate     Exchange     Steal  <br><size="14">-> Tax: +3 coins - claims Duke</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+board turn=8 playing=15 deck=7 p0=1088 p1=768 p2=768 p3=2048
+board turn=1 playing=15 deck=7 p0=1088 p1=768 p2=768 p3=2048
+[alice text 6] <b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)
+[alice text 3] Dave: Tax (claims <color="8800AA"><b><icon>star</></></> Duke)<br>It's Your Turn
+[alice text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select<br><b><inputAction>Jump</></> to challenge <b>Dave</>'s Tax (claims <color="8800AA"><b><icon>star</></></> Duke)
+[bob text 6] <b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)
+[bob text 3] Dave: Tax (claims <color="8800AA"><b><icon>star</></></> Duke)<br>It's <b>Alice</>'s turn
+[bob text 5] <b><inputAction>Jump</></> to challenge <b>Dave</>'s Tax (claims <color="8800AA"><b><icon>star</></></> Duke)
+[carol text 6] <b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)
+[carol text 3] Dave: Tax (claims <color="8800AA"><b><icon>star</></></> Duke)<br>It's <b>Alice</>'s turn
+[carol text 5] <b><inputAction>Jump</></> to challenge <b>Dave</>'s Tax (claims <color="8800AA"><b><icon>star</></></> Duke)
+[dave text 6] <b>Dave</> blocks the Foreign Aid (claims <color="8800AA"><b><icon>star</></></> Duke)<br><b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)
+[dave text 3] Dave: Tax (claims <color="8800AA"><b><icon>star</></></> Duke)<br>It's <b>Alice</>'s turn
+[dave text 5] 
+[dave text 2] Your cards: <color="8800AA"><b><icon>star</></></> Duke, <color="8888FF"><b><icon>anchor</></></> Captain   Coins: 8
+[alice text 6] <b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)
+[alice text 3] It's Your Turn
+[alice text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+[alice text 2] Your cards: <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador   Coins: 5
+board turn=1 playing=15 deck=7 p0=1344 p1=768 p2=768 p3=2048
+[bob text 6] <b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)
+[bob text 3] It's Your Turn
+[bob text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+board turn=2 playing=15 deck=7 p0=1344 p1=768 p2=768 p3=2048
+[carol text 6] <b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)
+[carol text 3] It's <b>Bob</>'s turn
+[carol text 5] 
+[dave text 6] <b>Bob</> accepts the block<br><b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)
+[dave text 3] It's <b>Bob</>'s turn
+[alice text 3] It's <b>Bob</>'s turn
+[alice text 5] 
+[bob text 5] [ <color="ff0">Income</> ]   Foreign Aid     <color="666">Coup</>     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><b>forward</> (<inputAxis>MoveForward</>) = confirm  <inputAxis>MoveLeft</> = change
+[carol text 6] <b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)
+board turn=2 playing=15 deck=7 p0=1344 p1=1024 p2=768 p3=2048
+[dave text 6] <b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)
+[dave text 3] It's <b>Carol</>'s turn
+board turn=4 playing=15 deck=7 p0=1344 p1=1024 p2=768 p3=2048
+[alice text 6] <b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)
+[alice text 3] It's <b>Carol</>'s turn
+[bob text 6] <b>Dave</> takes Tax (+3 coins)<br><b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)
+[bob text 3] It's <b>Carol</>'s turn
+[bob text 5] 
+[bob text 2] Your cards: <color="8888FF"><b><icon>anchor</></></> Captain, <color="222222"><b><icon>skull</></></> Assassin   Coins: 4
+[carol text 3] It's Your Turn
+[carol text 5] [ <color="ff0">Income</> ]   Foreign Aid     <color="666">Coup</>     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><b>forward</> (<inputAxis>MoveForward</>) = confirm  <inputAxis>MoveLeft</> = change
+board turn=4 playing=15 deck=7 p0=1344 p1=1024 p2=1024 p3=2048
+board turn=8 playing=15 deck=7 p0=1344 p1=1024 p2=1024 p3=2048
+[alice text 6] <b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)
+[alice text 3] It's <b>Dave</>'s turn
+[bob text 6] <b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)
+[bob text 3] It's <b>Dave</>'s turn
+[carol text 6] <b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)
+[carol text 3] It's <b>Dave</>'s turn
+[carol text 5] 
+[carol text 2] Your cards: <color="222222"><b><icon>skull</></></> Assassin, <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador   Coins: 4
+[dave text 6] <b>Dave</> reveals <color="8800AA"><b><icon>star</></></> Duke, shuffles it back and draws a new card - <b>Alice</> loses an influence<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)
+[dave text 3] It's Your Turn
+[dave text 5]   Income   [ Foreign Aid ]   Coup     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Foreign Aid: +2 coins - claims nothing, blockable by Duke</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+[dave text 5]   Income     Foreign Aid   [ <color="ff0">Coup</> ]   Tax     Assassinate     Exchange     Steal  <br><size="14">-> Coup: -7 coins - unblockable, unchallengeable</><br><b>forward</> (<inputAxis>MoveForward</>) = confirm  <inputAxis>MoveLeft</> = change
+[dave text 5]   Alice   [ Bob ]   Carol  <br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select  <b>back</> = go back
+[alice text 6] <b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> coups <b>Bob</>
+[alice text 5] <b>Bob</> is choosing a card to discard
+board turn=8 playing=15 deck=7 p0=1344 p1=1279 p2=1024 p3=256
+[bob text 6] <b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> coups <b>Bob</>
+[bob text 3] It's <b>Alice</>'s turn
+[bob text 5] You are discarding a card<br>[ <color="8888FF"><b><icon>anchor</></></> Captain ]   <color="222222"><b><icon>skull</></></> Assassin  <br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+board turn=1 playing=15 deck=7 p0=1344 p1=1279 p2=1024 p3=256
+[carol text 6] <b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> coups <b>Bob</>
+[carol text 3] It's <b>Alice</>'s turn
+[carol text 5] <b>Bob</> is choosing a card to discard
+[dave text 6] <b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> takes Tax (+3 coins)<br><b>Alice</> takes Income (+1 coin)<br><b>Bob</> takes Income (+1 coin)<br><b>Carol</> takes Income (+1 coin)<br><b>Dave</> coups <b>Bob</>
+[dave text 3] It's <b>Alice</>'s turn
+[dave text 5] <b>Bob</> is choosing a card to discard
+[dave text 2] Your cards: <color="8800AA"><b><icon>star</></></> Duke, <color="8888FF"><b><icon>anchor</></></> Captain   Coins: 1
+[alice text 3] It's Your Turn
+[bob text 5] You are discarding a card<br>[ <color="ff0"><b><icon>anchor</></> Captain</> ]   <color="222222"><b><icon>skull</></></> Assassin  <br><b>forward</> (<inputAxis>MoveForward</>) = confirm  <inputAxis>MoveLeft</> = change
+[carol text 5] 
+board turn=1 playing=15 deck=7 p0=1344 p1=1028 p2=1024 p3=256
+[dave text 5] 
+[alice text 5] [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+[bob text 5] 
+[bob text 2] Your cards: <color="222222"><b><icon>skull</></></> Assassin   Coins: 4

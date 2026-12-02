@@ -1,0 +1,28 @@
+banner0: It's Your Turn
+banner1: It's <b>Seat 0</>'s turn
+prompt0: [ Income ]   Foreign Aid     <color="666">Coup</>     Tax     Assassinate     Exchange     Steal  <br><size="14">-> Income: +1 coin</><br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+prompt1: 
+prompt2: You are out - watching the rest of the game
+hand0: Your cards: <color="8800AA"><b><icon>star</></></> Duke, <color="8888FF"><b><icon>anchor</></></> Captain   Coins: 4
+actions:   Income     Foreign Aid     <color="666">Coup</>   [ <color="ff0">Tax</> ]   Assassinate     Exchange     Steal  
+targets:   Bob   [ Seat 3 ]
+targetsArmed: [ <color="ff0">Bob</> ]   Seat 3  
+targetPrompt: [ Bob ]   Seat 3  <br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select  <b>back</> = go back
+respond0: <b>Bob</> is answering <b>Seat 0</>'s Steal
+respond1: <b>back</> (<inputAxis>MoveForward</>) to Block <b>Seat 0</>'s Steal - refunds coins<br><b>forward</> to Allow<br><b><inputAction>Jump</></> to challenge <b>Seat 0</>'s Steal from <b>Bob</> (claims <color="8888FF"><b><icon>anchor</></></> Captain)
+respond3: <b>Bob</> is answering <b>Seat 0</>'s Steal<br><b><inputAction>Jump</></> to challenge <b>Seat 0</>'s Steal from <b>Bob</> (claims <color="8888FF"><b><icon>anchor</></></> Captain)
+respondBanner: Seat 0: Steal (claims <color="8888FF"><b><icon>anchor</></></> Captain)
+respond1Armed: Press <b>back</> (<inputAxis>MoveForward</>) again to confirm blocking <b>Seat 0</>'s Steal<br>If you don't have the <color="8888FF"><b><icon>anchor</></></> Captain or <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador, you lose influence!<br><b><inputAction>Jump</></> to challenge <b>Seat 0</>'s Steal from <b>Bob</> (claims <color="8888FF"><b><icon>anchor</></></> Captain)
+blocked0: <b>forward</> (<inputAxis>MoveForward</>) to Accept <b>Bob</>'s block<br><b><inputAction>Jump</></> to challenge <b>Bob</>'s block (claims <color="8888FF"><b><icon>anchor</></></> Captain)
+blocked3: <b>Seat 0</> is answering <b>Bob</>'s block - Steal<br><b><inputAction>Jump</></> to challenge <b>Bob</>'s block (claims <color="8888FF"><b><icon>anchor</></></> Captain)
+blockedBanner: Bob BLOCKS (claims <color="8888FF"><b><icon>anchor</></></> Captain)
+turn: It's <b>Bob</>'s turn
+exWait1: Waiting to challenge - your cards are drawn in 10s
+exWait3: <b>Bob</> is exchanging cards<br><b><inputAction>Jump</></> to challenge <b>Bob</>'s Exchange (claims <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador)
+exBanner: Bob: Exchange (claims <color="DDDD00"><b><icon>arrows-to-dot</></></> Ambassador) - 10s to challenge<br>It's <b>Bob</>'s turn
+exFan: Keep 2:  [ <color="FF0011"><b><icon>gem</></></> Contessa ]    <color="222222"><b><icon>skull</></></> Assassin      <color="FF0011"><b><icon>gem</></></> Contessa      <color="222222"><b><icon>skull</></></> Assassin  <br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = toggle keep
+exHand: Coins: 2
+exFanKept: Keep 2:    <color="FF0011"><b><icon>gem</></></> Contessa   *  <color="222222"><b><icon>skull</></></> Assassin    [ <color="ff0"><b><icon>gem</></> Contessa</> ]    <color="222222"><b><icon>skull</></></> Assassin  
+lose3: You are discarding a card<br>[ <color="8888FF"><b><icon>anchor</></></> Captain ]   <color="FF0011"><b><icon>gem</></></> Contessa  <br><inputAxis>MoveLeft</> = move  <b>forward</> (<inputAxis>MoveForward</>) = select
+lose0: <b>Seat 3</> is choosing a card to discard
+log: <b>Seat 0</> steals 2 coins from <b>Bob</> | <b>Bob</> blocks the steal (claims Captain or Ambassador) | <b>Seat 0</> accepts the block | <b>Bob</> exchanges cards with the deck

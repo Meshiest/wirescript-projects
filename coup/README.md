@@ -38,13 +38,14 @@ board and runs the entire game for **3-10 players**.
 
 | File | Responsibility |
 |------|----------------|
-| `main.ws` | Board contract, phase machine, input dispatch, response/challenge/block resolution, board outputs, HUD |
+| `main.ws` | Board contract: seat ports, input readers, board outputs |
+| `game.ws` | Rules and state: phase machine, input dispatch, response/challenge/block resolution, HUD |
 | `cards.ws` | Role constants and card text/icon rendering |
 | `hand.ws` | Influence and public card-slot bit math |
 | `actions.ws` | Action table: cost, gain, target, claimed role, blocking role |
 | `deck.ws` | Court deck: build, shuffle, draw, return, per-role counts |
 | `display.ws` | HUD wrappers and name sanitisation |
-| `test_*.ws` | Unit tests (real `.ws` programs that assert against known outputs) |
+| `test_*.ws` | Tests: self-checks that also run in game, `@test`s, and whole games driven by a `.script` (`wirescript test <dir>` runs them in the simulator) |
 
 ## Board contract
 

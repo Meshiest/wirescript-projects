@@ -1,4 +1,4 @@
-// Test: policy deck compose / draw / reshuffle. Pulse `start`; result to chat.
+// Test: policy deck compose / draw / reshuffle. Runs on load (or pulse `start`); result to chat.
 
 import { POL_FASC } from "powers"
 import { deckDraw3, deckInit, deckReshuffleIfLow, deckTopCard } from "deck"
@@ -9,7 +9,7 @@ var draw: int[]
 var discard: int[]
 var hand: int[]
 
-on start {
+mod runChecks() {
   // -- Composition: 17 cards, 11 fascist --
   deckInit(draw, discard)
   let c1 = if draw.length() != 17 then "init_len=${draw.length()} exp=17\n" else ""
@@ -45,3 +45,6 @@ on start {
   let ok = if msg == "" then "ok" else msg
   BroadcastChatMessage("sh_deck: ${ok}")
 }
+
+on Loaded() { runChecks() }
+on start { runChecks() }

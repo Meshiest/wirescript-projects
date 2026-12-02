@@ -8,14 +8,10 @@ mod keepsLowest(rs: int[], ender: int, i: int, base: int, mask: int) -> bool {
 
 mod enderScore(roundScore: int[], enderSeat: int, playingMask: int) -> int {
   let base = roundScore[enderSeat]
-  let strictlyLowest = keepsLowest(roundScore, enderSeat, 0, base, playingMask)
-     && keepsLowest(roundScore, enderSeat, 1, base, playingMask)
-     && keepsLowest(roundScore, enderSeat, 2, base, playingMask)
-     && keepsLowest(roundScore, enderSeat, 3, base, playingMask)
-     && keepsLowest(roundScore, enderSeat, 4, base, playingMask)
-     && keepsLowest(roundScore, enderSeat, 5, base, playingMask)
-     && keepsLowest(roundScore, enderSeat, 6, base, playingMask)
-     && keepsLowest(roundScore, enderSeat, 7, base, playingMask)
+  var strictlyLowest = true
+  for i in 0..8 {
+    if !keepsLowest(roundScore, enderSeat, i, base, playingMask) { strictlyLowest = false }
+  }
   return if strictlyLowest then base else base * 2
 }
 
@@ -26,14 +22,7 @@ mod maxOne(t: int[], i: int, mask: int, acc: int) -> int {
 
 mod maxTotal(scoreTotal: int[], playingMask: int) -> int {
   var m: int = -2147483648
-  m = maxOne(scoreTotal, 0, playingMask, m)
-  m = maxOne(scoreTotal, 1, playingMask, m)
-  m = maxOne(scoreTotal, 2, playingMask, m)
-  m = maxOne(scoreTotal, 3, playingMask, m)
-  m = maxOne(scoreTotal, 4, playingMask, m)
-  m = maxOne(scoreTotal, 5, playingMask, m)
-  m = maxOne(scoreTotal, 6, playingMask, m)
-  m = maxOne(scoreTotal, 7, playingMask, m)
+  for i in 0..8 { m = maxOne(scoreTotal, i, playingMask, m) }
   return m
 }
 
@@ -57,13 +46,9 @@ mod lowStep(t: int[], i: int, mask: int, bestSeat: int, bestVal: int) -> int {
 mod lowestSeat(scoreTotal: int[], playingMask: int) -> int {
   var bs: int = -1
   var bv: int = 2147483647
-  bs = lowStep(scoreTotal, 0, playingMask, bs, bv)  bv = valOr(scoreTotal, bs, bv)
-  bs = lowStep(scoreTotal, 1, playingMask, bs, bv)  bv = valOr(scoreTotal, bs, bv)
-  bs = lowStep(scoreTotal, 2, playingMask, bs, bv)  bv = valOr(scoreTotal, bs, bv)
-  bs = lowStep(scoreTotal, 3, playingMask, bs, bv)  bv = valOr(scoreTotal, bs, bv)
-  bs = lowStep(scoreTotal, 4, playingMask, bs, bv)  bv = valOr(scoreTotal, bs, bv)
-  bs = lowStep(scoreTotal, 5, playingMask, bs, bv)  bv = valOr(scoreTotal, bs, bv)
-  bs = lowStep(scoreTotal, 6, playingMask, bs, bv)  bv = valOr(scoreTotal, bs, bv)
-  bs = lowStep(scoreTotal, 7, playingMask, bs, bv)  bv = valOr(scoreTotal, bs, bv)
+  for i in 0..8 {
+    bs = lowStep(scoreTotal, i, playingMask, bs, bv)
+    bv = valOr(scoreTotal, bs, bv)
+  }
   return bs
 }

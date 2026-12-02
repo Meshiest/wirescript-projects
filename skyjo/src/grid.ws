@@ -24,10 +24,7 @@ mod clearColIfEqual(g: int[], cv: int[], base: int, c: int, discard: int[]) {
 }
 
 mod columnClear(g: int[], cv: int[], base: int, discard: int[]) {
-  clearColIfEqual(g, cv, base, 0, discard)
-  clearColIfEqual(g, cv, base, 1, discard)
-  clearColIfEqual(g, cv, base, 2, discard)
-  clearColIfEqual(g, cv, base, 3, discard)
+  for c in 0..4 { clearColIfEqual(g, cv, base, c, discard) }
 }
 
 // Sum a seat's 12-cell hand from the value mirror `vals` (each cell = its face-up
@@ -39,14 +36,10 @@ mod handSum(vals: int[], scratch: int[], base: int) -> int {
   return scratch.sum()
 }
 
-mod isDown(g: int[], k: int) -> int {
-  return if cellState(g[k]) == ST_DOWN then 1 else 0
-}
-
 mod handAllUp(g: int[], base: int) -> bool {
-  let n = isDown(g, base + 0) + isDown(g, base + 1) + isDown(g, base + 2)
-        + isDown(g, base + 3) + isDown(g, base + 4) + isDown(g, base + 5)
-        + isDown(g, base + 6) + isDown(g, base + 7) + isDown(g, base + 8)
-        + isDown(g, base + 9) + isDown(g, base + 10) + isDown(g, base + 11)
-  return n == 0
+  var allUp = true
+  for k in 0..12 {
+    if cellState(g[base + k]) == ST_DOWN { allUp = false break }
+  }
+  return allUp
 }
